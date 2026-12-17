@@ -21,6 +21,8 @@ jobs:
       - run: pip install numpy==2.2.6 scikit-learn==1.6.1 xgboost==2.1.4
       - run: python scripts/baseline.py
       - run: python scripts/advanced.py
+      - run: python scripts/semantic.py
+      - run: python scripts/audit_sample.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -31,3 +33,4 @@ jobs:
             data/raw/linkage.json
             data/raw/baseline.json
             data/raw/advanced.json
+            data/raw/semantic.json
