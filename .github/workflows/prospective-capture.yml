@@ -1,0 +1,89 @@
+name: ADI Prospective Capture
+on:
+  schedule:
+    - cron: '17 2 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: adi-prospective-capture
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: vars.ADI_ENABLE_CAPTURE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ADI_PUBLIC_KEY: ${{ vars.ADI_ARCHIVE_PUBLIC_KEY }}
+      ADI_FINGERPRINT: ${{ vars.ADI_ARCHIVE_FINGERPRINT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate capture window and configured archive custodian
+        shell: bash
+        run: |
+          set -euo pipefail
+          cutoff="$(date -u -d yesterday +%F)"
+          [[ "$(date -u +%d)" == "01" ]]
+          [[ "$cutoff" > "2026-12-30" && "$cutoff" < "2028-01-01" ]]
+          test ! -f "evidence/prospective/$cutoff.json"
+          test -n "$ADI_PUBLIC_KEY"
+          test -n "$ADI_FINGERPRINT"
+          export GNUPGHOME="$RUNNER_TEMP/adi-gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          printf '%s\n' "$ADI_PUBLIC_KEY" | gpg --batch --import
+          fingerprint="$(gpg --batch --with-colons --fingerprint | awk -F: '$1=="fpr"{print $10;exit}')"
+          [[ "$fingerprint" == "$ADI_FINGERPRINT" ]]
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "ADI_CUTOFF=$cutoff" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/acquire.py
+      - run: python scripts/prospective.py score --cutoff "$ADI_CUTOFF" --raw data/raw --out outputs/capture
+      - name: Encrypt private snapshot before upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/encrypted
+          tar -cf - data/raw/complaints.zip data/raw/recalls.zip data/raw/manifest.json data/raw/complaints_dictionary.txt data/raw/recalls_dictionary.txt outputs/capture | gpg --batch --yes --trust-model always --recipient "$ADI_FINGERPRINT" --encrypt --output outputs/encrypted/capture.tar.gpg
+          test -s outputs/encrypted/capture.tar.gpg
+      - name: Upload only encrypted archive
+        id: archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: adi-private-capture-${{ env.ADI_CUTOFF }}
+          path: outputs/encrypted/capture.tar.gpg
+          if-no-files-found: error
+          retention-days: 7
+      - name: Record public timestamped commitment
+        shell: bash
+        env:
+          ARCHIVE_ID: ${{ steps.archive.outputs.artifact-id }}
+          ARCHIVE_DIGEST: ${{ steps.archive.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,pathlib,sys
+          sys.path.insert(0,"scripts")
+          from adi_common import sha256
+          checkpoint=pathlib.Path("outputs/capture/checkpoint.json")
+          data=json.loads(checkpoint.read_text())
+          d={k:v for k,v in data.items() if k!="retrieved"}
+          d["source_hashes"]={k:v["sha256"] for k,v in data["retrieved"].items()}
+          d["checkpoint_sha256"]=sha256(checkpoint)
+          d["encrypted_bundle_sha256"]=sha256(pathlib.Path("outputs/encrypted/capture.tar.gpg"))
+          d["workflow_run_id"]=os.environ["GITHUB_RUN_ID"]
+          d["artifact_id"]=os.environ["ARCHIVE_ID"]
+          d["artifact_digest"]=os.environ["ARCHIVE_DIGEST"]
+          d["retention_notice"]="Encrypted artifact expires after seven days; custodian must verify and retain it privately."
+          path=pathlib.Path("evidence/prospective")/(data["cutoff"]+".json")
+          path.parent.mkdir(parents=True,exist_ok=True)
+          with path.open("x") as f:json.dump(d,f,indent=2);f.write("\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "evidence/prospective/$ADI_CUTOFF.json"
+          git commit -m "Timestamp ADI prospective checkpoint $ADI_CUTOFF"
+          git push origin HEAD:main

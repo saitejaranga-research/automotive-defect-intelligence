@@ -4,12 +4,20 @@ Independent research by Sai Teja Ranga on temporal recall-related risk ranking w
 
 ## Research status — 17 December 2026
 
-Exploratory historical experiments 1–13 are complete. Candidate and comparators were archived in [experiment 13](evidence/run-13/README.md). The 2021–2025 period was used repeatedly for model development; it is not a disjoint confirmatory test. A prospective cohort is planned to begin on 31 December 2026. No prospective results exist yet.
+Historical runs 1–13 are recorded: initial acquisition failed, corrected run 2 and runs 3–13 succeeded. Candidate and comparators were archived in [experiment 13](evidence/run-13/README.md). The 2021–2025 period was used repeatedly for model development; it is not a disjoint confirmatory test. A prospective cohort is planned to begin on 31 December 2026. No prospective results exist yet. The prospective capture workflow is disabled until the archive custodian is configured.
 
 - [Historical aggregate data and model metrics](portal/evidence.json)
 - [Candidate freeze protocol](docs/model-freeze.md)
 - [Exact verified artifact](evidence/run-13/run13.zip)
 - [Run 13 workflow and source logs](https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/50136916543)
+
+## Research validation and release
+
+- [Experiment history and actual ablation reports](portal/research/experiments.json)
+- [Structural linkage audit protocol](docs/linkage-audit.md)
+- [Prospective capture runbook](docs/prospective-runbook.md)
+- [Manuscript readiness](docs/manuscript-readiness.md)
+- [Release checklist](docs/release-checklist.md)
 
 ## Public research portal
 
