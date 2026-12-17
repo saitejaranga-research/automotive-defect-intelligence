@@ -10,7 +10,7 @@ Use the actual NHTSA archive checksums in the generated sample manifest. If they
 2. For each sample compare the exact normalized vehicle identity (the shared make/model/year) and the two full component descriptions. Assess whether the component relationship is structurally plausible, regardless of algorithmic prefix equality.
 3. Enter match, not_match, or uncertain; write a brief technical justification. Use uncertain if the available metadata cannot resolve the component relation. Never infer defect causality or a regulatory finding.
 4. Return completed forms privately. A coordinator checks unique IDs, computes agreement and Cohen's kappa using scripts/audit_agreement.py, and records the per-stratum estimates. Do not conceal uncertain or discrepant judgments.
-5. Adjudicate disagreements or uncertain cases in a separate meeting with an independent third reviewer; report pre-adjudication agreement, adjudication decisions, and limitations. Neither the generated sampling key nor the model prediction is ground truth.
+5. Generate the exact third-reviewer packet with scripts/finalize_audit.py as described in [research handoff](research-handoff.md). Adjudicate disagreements and agreed uncertainty with the independent third reviewer; report pre-adjudication agreement, adjudication decisions, and limitations. Neither the generated sampling key nor the model prediction is ground truth.
 6. Retain signed dated reviewer attestations, forms, sample manifest, and aggregate results. Publish aggregate summary only after reviewers consent and authors confirm accuracy.
 
 Command:

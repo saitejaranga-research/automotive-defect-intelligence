@@ -13,4 +13,6 @@ Release steps:
 3. Connect the specific repository to Zenodo or upload the approved sanitized archive as a software deposit. Verify version, creator metadata, license and files. Publish only after explicit creator review; cite the DOI actually assigned.
 4. Add the verified DOI and release URL to the portal and manuscript. Update the record on subsequent revisions.
 
+Review-stage files: [MIT license draft](release-candidate/MIT-LICENSE-DRAFT.txt) and [draft citation metadata](release-candidate/CITATION-DRAFT.md). The requested MIT license is not operative until approval by the rights holder.
+
 No DOI has been issued by this work. This is a release candidate checklist, not an external deposit.

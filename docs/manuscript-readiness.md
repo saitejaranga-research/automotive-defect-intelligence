@@ -1,5 +1,7 @@
 # Manuscript readiness record
 
+Sai will arrange two independent reviewers and an adjudicator, act as archive custodian, and review the proposed MIT license. These arrangements are confirmed by the coordinator; completed reviews, setup and approval remain pending. See [research handoff](research-handoff.md).
+
 This is a retrospective exploratory study. A full historical manuscript can proceed once the following are documented; future prospective outcomes are not a prerequisite if excluded from the first paper's claims.
 
 - [x] Historical model comparisons and negative results preserved; run #1 failed, runs #2–13 succeeded.

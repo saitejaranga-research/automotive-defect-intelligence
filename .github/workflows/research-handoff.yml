@@ -1,0 +1,24 @@
+name: ADI Research Handoff Validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-handoff.yml'
+      - 'scripts/finalize_audit.py'
+      - 'scripts/audit_agreement.py'
+      - 'scripts/verify_capture.py'
+      - 'tests/test_audit_finalization.py'
+      - 'tests/test_capture_verification.py'
+permissions:
+  contents: read
+jobs:
+  validate-handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_audit_finalization.py' -v
+      - run: python -m unittest discover -s tests -p 'test_capture_verification.py' -v

@@ -29,5 +29,6 @@
     "exact_prefix": 150,
     "near_miss": 150,
     "pairs_per_year_stratum": 30
-  }
+  },
+  "sampling_key_sha256": "f463a18150fcbba59509a7fed4dcb37ce0b95128f1550e81d1ee0b0159bd3151"
 }

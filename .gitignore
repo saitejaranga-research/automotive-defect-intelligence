@@ -4,3 +4,6 @@ outputs/
 .venv/
 __pycache__/
 *.pyc
+
+# Private reviewer or custodian work must stay outside the public repository.
+private/
