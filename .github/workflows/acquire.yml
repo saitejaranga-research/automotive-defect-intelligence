@@ -16,8 +16,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python scripts/acquire.py
+      - run: python scripts/profile.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: acquisition-manifest
-          path: data/raw/manifest.json
+          path: |
+            data/raw/manifest.json
+            data/raw/profile.json
