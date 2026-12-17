@@ -1,0 +1,670 @@
+{
+  "run": 13,
+  "run_id": 50136916543,
+  "commit": "f348cafbdd841deadd0fdb5bde7fff7723b45d16",
+  "artifact_id": 17152684627,
+  "archive_sha256": "94386b603f021e000fc16a6c57b885d30a8330436f22a11a293fd93a6b138569",
+  "retrieved_date": "2026-12-17",
+  "status": "retrospective exploratory",
+  "freeze": {
+    "status": "exploratory; linkage manual audit pending; retrospective archive revisions possible",
+    "splits": [
+      {
+        "n": 2561645,
+        "positive": 24470
+      },
+      {
+        "n": 512253,
+        "positive": 4746
+      },
+      {
+        "n": 1562158,
+        "positive": 16865
+      }
+    ],
+    "models": {
+      "history_only": {
+        "validation": {
+          "ap": 0.06911992840772616,
+          "auc": 0.775661776664178,
+          "first_event": {
+            "n": 445323,
+            "positive": 2062,
+            "ap": 0.007848280455974212
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 1800,
+              "positive_alerts": 398,
+              "precision": 0.22111111111111112,
+              "row_recall": 0.08386009270965024
+            },
+            "500": {
+              "alerts": 9000,
+              "positive_alerts": 1044,
+              "precision": 0.116,
+              "row_recall": 0.21997471554993678
+            },
+            "1000": {
+              "alerts": 18000,
+              "positive_alerts": 1623,
+              "precision": 0.09016666666666667,
+              "row_recall": 0.3419721871049305
+            }
+          }
+        },
+        "test": {
+          "ap": 0.05134402344522096,
+          "auc": 0.7474605420867063,
+          "first_event": {
+            "n": 1286620,
+            "positive": 7782,
+            "ap": 0.013503895155656717
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 6000,
+              "positive_alerts": 737,
+              "precision": 0.12283333333333334,
+              "row_recall": 0.04369997035280166,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 96,
+              "campaign_coverage": 0.07317073170731707,
+              "median_earliest_lead_days": 155.5
+            },
+            "500": {
+              "alerts": 30000,
+              "positive_alerts": 2676,
+              "precision": 0.0892,
+              "row_recall": 0.1586718055143789,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 320,
+              "campaign_coverage": 0.24390243902439024,
+              "median_earliest_lead_days": 157.0
+            },
+            "1000": {
+              "alerts": 60000,
+              "positive_alerts": 4197,
+              "precision": 0.06995,
+              "row_recall": 0.24885858286391935,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 474,
+              "campaign_coverage": 0.36128048780487804,
+              "median_earliest_lead_days": 161.0
+            }
+          }
+        }
+      },
+      "graph_logistic": {
+        "validation": {
+          "ap": 0.06817781430481026,
+          "auc": 0.8147421808711166,
+          "first_event": {
+            "n": 445323,
+            "positive": 2062,
+            "ap": 0.017756757333873184
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 1800,
+              "positive_alerts": 337,
+              "precision": 0.18722222222222223,
+              "row_recall": 0.07100716392751791
+            },
+            "500": {
+              "alerts": 9000,
+              "positive_alerts": 1057,
+              "precision": 0.11744444444444445,
+              "row_recall": 0.22271386430678466
+            },
+            "1000": {
+              "alerts": 18000,
+              "positive_alerts": 1518,
+              "precision": 0.08433333333333333,
+              "row_recall": 0.3198482932996207
+            }
+          }
+        },
+        "test": {
+          "ap": 0.06147856268601199,
+          "auc": 0.8293298833011362,
+          "first_event": {
+            "n": 1286620,
+            "positive": 7782,
+            "ap": 0.02385893104707786
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 6000,
+              "positive_alerts": 779,
+              "precision": 0.12983333333333333,
+              "row_recall": 0.04619033501334124,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 99,
+              "campaign_coverage": 0.07545731707317073,
+              "median_earliest_lead_days": 154.0
+            },
+            "500": {
+              "alerts": 30000,
+              "positive_alerts": 2789,
+              "precision": 0.09296666666666667,
+              "row_recall": 0.16537207233916396,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 332,
+              "campaign_coverage": 0.2530487804878049,
+              "median_earliest_lead_days": 160.0
+            },
+            "1000": {
+              "alerts": 60000,
+              "positive_alerts": 4875,
+              "precision": 0.08125,
+              "row_recall": 0.2890601838126297,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 556,
+              "campaign_coverage": 0.42378048780487804,
+              "median_earliest_lead_days": 161.0
+            }
+          }
+        }
+      },
+      "graph_boosting": {
+        "validation": {
+          "ap": 0.05597024971261891,
+          "auc": 0.8002306194019178,
+          "first_event": {
+            "n": 445323,
+            "positive": 2062,
+            "ap": 0.014856222137706175
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 1800,
+              "positive_alerts": 242,
+              "precision": 0.13444444444444445,
+              "row_recall": 0.05099030762747577
+            },
+            "500": {
+              "alerts": 9000,
+              "positive_alerts": 776,
+              "precision": 0.08622222222222223,
+              "row_recall": 0.16350611040876528
+            },
+            "1000": {
+              "alerts": 18000,
+              "positive_alerts": 1133,
+              "precision": 0.06294444444444444,
+              "row_recall": 0.23872734934681838
+            }
+          }
+        },
+        "test": {
+          "ap": 0.044785069735718296,
+          "auc": 0.8065992250967713,
+          "first_event": {
+            "n": 1286620,
+            "positive": 7782,
+            "ap": 0.021116586495698718
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 6000,
+              "positive_alerts": 264,
+              "precision": 0.044,
+              "row_recall": 0.01565372072339164,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 69,
+              "campaign_coverage": 0.052591463414634144,
+              "median_earliest_lead_days": 144.0
+            },
+            "500": {
+              "alerts": 30000,
+              "positive_alerts": 1957,
+              "precision": 0.06523333333333334,
+              "row_recall": 0.11603913430180848,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 381,
+              "campaign_coverage": 0.29039634146341464,
+              "median_earliest_lead_days": 154.0
+            },
+            "1000": {
+              "alerts": 60000,
+              "positive_alerts": 3999,
+              "precision": 0.06665,
+              "row_recall": 0.23711829232137563,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 604,
+              "campaign_coverage": 0.4603658536585366,
+              "median_earliest_lead_days": 158.0
+            }
+          }
+        }
+      },
+      "count_90d": {
+        "validation": {
+          "ap": 0.013491083613393708,
+          "auc": 0.5800539887139129,
+          "first_event": {
+            "n": 445323,
+            "positive": 2062,
+            "ap": 0.008098194492741882
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 1800,
+              "positive_alerts": 73,
+              "precision": 0.04055555555555555,
+              "row_recall": 0.015381373788453435
+            },
+            "500": {
+              "alerts": 9000,
+              "positive_alerts": 255,
+              "precision": 0.028333333333333332,
+              "row_recall": 0.053729456384323644
+            },
+            "1000": {
+              "alerts": 18000,
+              "positive_alerts": 402,
+              "precision": 0.022333333333333334,
+              "row_recall": 0.08470290771175727
+            }
+          }
+        },
+        "test": {
+          "ap": 0.01686919033403008,
+          "auc": 0.5931556200103152,
+          "first_event": {
+            "n": 1286620,
+            "positive": 7782,
+            "ap": 0.008917235101703709
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 6000,
+              "positive_alerts": 232,
+              "precision": 0.03866666666666667,
+              "row_recall": 0.013756300029647199,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 71,
+              "campaign_coverage": 0.054115853658536585,
+              "median_earliest_lead_days": 133.0
+            },
+            "500": {
+              "alerts": 30000,
+              "positive_alerts": 976,
+              "precision": 0.03253333333333333,
+              "row_recall": 0.05787133115920545,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 199,
+              "campaign_coverage": 0.15167682926829268,
+              "median_earliest_lead_days": 154.0
+            },
+            "1000": {
+              "alerts": 60000,
+              "positive_alerts": 1669,
+              "precision": 0.027816666666666667,
+              "row_recall": 0.09896234805810851,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 289,
+              "campaign_coverage": 0.22027439024390244,
+              "median_earliest_lead_days": 158.0
+            }
+          }
+        }
+      },
+      "logistic": {
+        "validation": {
+          "ap": 0.018675349095125728,
+          "auc": 0.6071447347676224,
+          "first_event": {
+            "n": 445323,
+            "positive": 2062,
+            "ap": 0.018168331889258163
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 1800,
+              "positive_alerts": 99,
+              "precision": 0.055,
+              "row_recall": 0.020859671302149177
+            },
+            "500": {
+              "alerts": 9000,
+              "positive_alerts": 361,
+              "precision": 0.04011111111111111,
+              "row_recall": 0.07606405394016014
+            },
+            "1000": {
+              "alerts": 18000,
+              "positive_alerts": 661,
+              "precision": 0.036722222222222226,
+              "row_recall": 0.13927517909818796
+            }
+          }
+        },
+        "test": {
+          "ap": 0.03503500848615775,
+          "auc": 0.7709244843090192,
+          "first_event": {
+            "n": 1286620,
+            "positive": 7782,
+            "ap": 0.02217087036641758
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 6000,
+              "positive_alerts": 381,
+              "precision": 0.0635,
+              "row_recall": 0.02259116513489475,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 97,
+              "campaign_coverage": 0.07393292682926829,
+              "median_earliest_lead_days": 152.0
+            },
+            "500": {
+              "alerts": 30000,
+              "positive_alerts": 1729,
+              "precision": 0.057633333333333335,
+              "row_recall": 0.10252001185887934,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 436,
+              "campaign_coverage": 0.3323170731707317,
+              "median_earliest_lead_days": 136.0
+            },
+            "1000": {
+              "alerts": 60000,
+              "positive_alerts": 3000,
+              "precision": 0.05,
+              "row_recall": 0.17788319003854136,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 643,
+              "campaign_coverage": 0.49009146341463417,
+              "median_earliest_lead_days": 147.0
+            }
+          }
+        }
+      },
+      "hist_gradient_boosting": {
+        "validation": {
+          "ap": 0.017106958559372932,
+          "auc": 0.6357201184118652,
+          "first_event": {
+            "n": 445323,
+            "positive": 2062,
+            "ap": 0.012711992494595571
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 1800,
+              "positive_alerts": 65,
+              "precision": 0.03611111111111111,
+              "row_recall": 0.013695743784239359
+            },
+            "500": {
+              "alerts": 9000,
+              "positive_alerts": 280,
+              "precision": 0.03111111111111111,
+              "row_recall": 0.058997050147492625
+            },
+            "1000": {
+              "alerts": 18000,
+              "positive_alerts": 462,
+              "precision": 0.025666666666666667,
+              "row_recall": 0.09734513274336283
+            }
+          }
+        },
+        "test": {
+          "ap": 0.026591418633633554,
+          "auc": 0.7420937669678664,
+          "first_event": {
+            "n": 1286620,
+            "positive": 7782,
+            "ap": 0.016402437143638718
+          },
+          "monthly_budget": {
+            "100": {
+              "alerts": 6000,
+              "positive_alerts": 287,
+              "precision": 0.04783333333333333,
+              "row_recall": 0.017017491847020456,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 123,
+              "campaign_coverage": 0.09375,
+              "median_earliest_lead_days": 117.0
+            },
+            "500": {
+              "alerts": 30000,
+              "positive_alerts": 1194,
+              "precision": 0.0398,
+              "row_recall": 0.07079750963533946,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 285,
+              "campaign_coverage": 0.21722560975609756,
+              "median_earliest_lead_days": 145.0
+            },
+            "1000": {
+              "alerts": 60000,
+              "positive_alerts": 2070,
+              "precision": 0.0345,
+              "row_recall": 0.12273940112659354,
+              "eligible_campaigns": 1312,
+              "detected_campaigns": 383,
+              "campaign_coverage": 0.2919207317073171,
+              "median_earliest_lead_days": 154.0
+            }
+          }
+        }
+      }
+    },
+    "frozen_models": {
+      "history_only": {
+        "sha256": "7035e5bda3a9edbb285f9cc1d5e57b26912d898389e6eeb7a3317d26cad90746",
+        "columns": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "graph_logistic": {
+        "sha256": "b82083af14be34e7a3f66ff0846cb8de71d351b181c13010f7820596a9afbae3",
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "logistic": {
+        "sha256": "a8916062371ef4ad905bffe48849319f4f65b4aa02f7eb5926c8d58fe8c50505",
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "manifest": {
+    "complaints.zip": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
+      "sha256": "b30ca1dbef3c49a127060ddcca20d02c664bfb45f1b03205efae7ca2c3a05595",
+      "bytes": 379607682,
+      "members": [
+        {
+          "name": "FLAT_CMPL.txt",
+          "bytes": 1635724667
+        }
+      ],
+      "retrieved_utc": "2026-12-17T19:21:15.896735+00:00"
+    },
+    "recalls.zip": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+      "sha256": "51c92aaaed0f8afaab35913a7f369eda65840d6e5bc81b0e808b76927367b379",
+      "bytes": 15180586,
+      "members": [
+        {
+          "name": "FLAT_RCL_POST_2010.txt",
+          "bytes": 315485761
+        }
+      ],
+      "retrieved_utc": "2026-12-17T19:21:16.664134+00:00"
+    },
+    "recalls_dictionary.txt": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt",
+      "sha256": "3438cc7e4131efa401dfe6437dbe035607e092c129155dfb411d459d58802203",
+      "bytes": 3053,
+      "members": [],
+      "retrieved_utc": "2026-12-17T19:21:16.742969+00:00"
+    },
+    "investigations.zip": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/inv/FLAT_INV.zip",
+      "sha256": "4c936d2871939476f6a9f3205ee7090660119b256d038867e96fdbb36210fb9d",
+      "bytes": 4305273,
+      "members": [
+        {
+          "name": "FLAT_INV.txt",
+          "bytes": 390744474
+        }
+      ],
+      "retrieved_utc": "2026-12-17T19:21:17.229983+00:00"
+    },
+    "complaints_dictionary.txt": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt",
+      "sha256": "84585b4ded99b0c45abc4a5dc86f85332ba0a6969d2d7d9b1247f10fc53e8f45",
+      "bytes": 9982,
+      "members": [],
+      "retrieved_utc": "2026-12-17T19:21:17.350281+00:00"
+    }
+  },
+  "linkage": {
+    "method": "exact normalized make/model/year and component prefix; retrospective feasibility only; ever-match is not a model feature",
+    "counts": {
+      "raw_rows": 2279095,
+      "eligible_unique_complaint_key_date": 1369209
+    },
+    "recall_keys": 78917,
+    "unique_campaigns": 13724,
+    "recall_types": {
+      "V": 222966,
+      "E": 6119,
+      "T": 20289,
+      "C": 462
+    },
+    "recall_rows_by_year": {
+      "2010": 4812,
+      "2011": 3698,
+      "2012": 3670,
+      "2013": 5906,
+      "2015": 7545,
+      "2014": 5947,
+      "2018": 7658,
+      "2016": 6920,
+      "2017": 8393,
+      "2019": 6885,
+      "2020": 13693,
+      "2021": 43588,
+      "2022": 29885,
+      "2023": 19032,
+      "2024": 16023,
+      "2025": 25131,
+      "2026": 13798
+    },
+    "complaints_by_year": {
+      "2010": {
+        "eligible": 77700,
+        "ever_matching_key": 13871,
+        "future_recall_180d": 2364
+      },
+      "2011": {
+        "eligible": 59510,
+        "ever_matching_key": 10770,
+        "future_recall_180d": 1259
+      },
+      "2012": {
+        "eligible": 55352,
+        "ever_matching_key": 9552,
+        "future_recall_180d": 987
+      },
+      "2013": {
+        "eligible": 71455,
+        "ever_matching_key": 13649,
+        "future_recall_180d": 1512
+      },
+      "2014": {
+        "eligible": 110635,
+        "ever_matching_key": 28899,
+        "future_recall_180d": 4424
+      },
+      "2015": {
+        "eligible": 103725,
+        "ever_matching_key": 33612,
+        "future_recall_180d": 4242
+      },
+      "2016": {
+        "eligible": 94295,
+        "ever_matching_key": 32099,
+        "future_recall_180d": 6371
+      },
+      "2017": {
+        "eligible": 90187,
+        "ever_matching_key": 33012,
+        "future_recall_180d": 4507
+      },
+      "2018": {
+        "eligible": 89333,
+        "ever_matching_key": 26649,
+        "future_recall_180d": 3273
+      },
+      "2019": {
+        "eligible": 104648,
+        "ever_matching_key": 28885,
+        "future_recall_180d": 2274
+      },
+      "2020": {
+        "eligible": 82627,
+        "ever_matching_key": 22024,
+        "future_recall_180d": 1589
+      },
+      "2021": {
+        "eligible": 67380,
+        "ever_matching_key": 19177,
+        "future_recall_180d": 1034
+      },
+      "2022": {
+        "eligible": 73296,
+        "ever_matching_key": 22541,
+        "future_recall_180d": 2245
+      },
+      "2023": {
+        "eligible": 88511,
+        "ever_matching_key": 28103,
+        "future_recall_180d": 2241
+      },
+      "2024": {
+        "eligible": 94481,
+        "ever_matching_key": 30614,
+        "future_recall_180d": 2476
+      },
+      "2025": {
+        "eligible": 106074,
+        "ever_matching_key": 32662,
+        "future_recall_180d": 3407
+      }
+    }
+  },
+  "raw_row_counts": {
+    "complaints.zip": 2279095,
+    "investigations.zip": 154518,
+    "recalls.zip": 249836
+  }
+}
