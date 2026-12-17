@@ -1,7 +1,9 @@
 import csv,datetime as dt,json,pathlib,sys,tempfile,unittest,zipfile
 import numpy as np
+from unittest.mock import patch
+import shutil,subprocess
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"scripts"))
-from prospective import collect,validate_window,load_models,ARCHIVE
+from prospective import collect,validate_window,load_models,ARCHIVE,score,evaluate
 from audit_agreement import summarize
 from adi_common import sha256
 def zfile(path,lines):
@@ -40,6 +42,43 @@ class ResearchTests(unittest.TestCase):
                 with (d/name).open("w",newline="") as f:
                     w=csv.writer(f);w.writerow(["sample_id","judgment","reason"]);w.writerows((i,"match" if j<150 else "not_match","test fixture") for j,i in enumerate(ids))
             r=summarize(d/"key.csv",d/"a.csv",d/"b.csv");self.assertEqual(r["cohen_kappa"],1);self.assertEqual(r["unresolved"],0)
+    def test_prospective_score_and_delayed_evaluate(self):
+        # Synthetic records and a throwaway key only; no real prospective claim.
+        with tempfile.TemporaryDirectory() as directory:
+            d=pathlib.Path(directory);raw=d/"raw";raw.mkdir();later=d/"later";later.mkdir()
+            cutoff=dt.date(2026,12,31);capture=dt.datetime(2027,1,1,1,tzinfo=dt.timezone.utc)
+            zfile(raw/"complaints.zip",[complaint("1","20261215","20261216"),complaint("2","20261220","20261220","ENGINE")])
+            zfile(raw/"recalls.zip",[recall("A","20260601","20260601")])
+            def manifest(root,names,stamp):
+                (root/"manifest.json").write_text(json.dumps({n:{"sha256":sha256(root/n),"retrieved_utc":stamp.isoformat()} for n in names}))
+            manifest(raw,("complaints.zip","recalls.zip"),capture)
+            with patch("prospective.utcnow",return_value=capture):score(raw,cutoff,d/"capture")
+            checkpoint=sha256(d/"capture"/"checkpoint.json")
+            zfile(later/"recalls.zip",[recall("B","20270115","20270115"),recall("C","20270715","20270715","ENGINE")])
+            manifest(later,("recalls.zip",),capture)
+            with self.assertRaisesRegex(ValueError,"not complete"):evaluate(d/"capture",later,d/"report.json",checkpoint)
+            stamp=dt.datetime(2027,7,29,1,tzinfo=dt.timezone.utc)
+            manifest(later,("recalls.zip",),stamp)
+            with self.assertRaisesRegex(ValueError,"committed digest"):evaluate(d/"capture",later,d/"report.json","wrong")
+            evaluate(d/"capture",later,d/"report.json",checkpoint)
+            r=json.loads((d/"report.json").read_text());self.assertEqual(r["candidate_count"],2);self.assertEqual(r["positive_count"],1)
+            self.assertEqual(r["eligible_campaigns"],1)
+            for m in r["models"].values():self.assertEqual(m["budgets"]["100"]["campaign_coverage"],1)
+    def test_encrypted_roundtrip(self):
+        if not shutil.which("gpg"):self.skipTest("GPG not installed")
+        if not __import__("os").environ.get("GITHUB_ACTIONS"):self.skipTest("GPG agent fixture verified on GitHub runner")
+        with tempfile.TemporaryDirectory() as directory:
+            d=pathlib.Path(directory);(d/"checkpoint.json").write_text("synthetic test payload")
+            checkpoint=sha256(d/"checkpoint.json")
+            home=d/"gpg";home.mkdir(mode=0o700)
+            def gpg(*args):
+                return subprocess.run(["gpg","--homedir",str(home),"--batch","--yes",*args],check=True,capture_output=True)
+            address="ADI synthetic fixture <fixture@example.invalid>"
+            gpg("--pinentry-mode","loopback","--passphrase","","--quick-gen-key",address,"default","default","1d")
+            ciphertext=d/"checkpoint.gpg";decoded=d/"decrypted.json"
+            gpg("--trust-model","always","--recipient","fixture@example.invalid","--encrypt","--output",str(ciphertext),str(d/"checkpoint.json"))
+            gpg("--pinentry-mode","loopback","--passphrase","","--decrypt","--output",str(decoded),str(ciphertext))
+            self.assertEqual(sha256(decoded),checkpoint)
     def test_schema_change_fails(self):
         with tempfile.TemporaryDirectory() as directory:
             d=pathlib.Path(directory);zfile(d/"recalls.zip",[["wrong"]]);zfile(d/"complaints.zip",[complaint("1","20261215","20261216")])

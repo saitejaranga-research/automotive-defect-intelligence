@@ -1,0 +1,33 @@
+{
+  "status": "sample generated; independent judgments pending",
+  "sample_size": 300,
+  "seed": 20261217,
+  "design": "30 distinct cohort-level exact-prefix and 30 near-miss metadata pairs per year, 2021\u20132025; months and gap bands only; no individual identifiers",
+  "stratum_candidate_counts": {
+    "2021:exact_prefix": 747,
+    "2021:near_miss": 7986,
+    "2022:exact_prefix": 1010,
+    "2022:near_miss": 9723,
+    "2023:exact_prefix": 1266,
+    "2023:near_miss": 13563,
+    "2024:exact_prefix": 1328,
+    "2024:near_miss": 12180,
+    "2025:exact_prefix": 1609,
+    "2025:near_miss": 16424
+  },
+  "source_hashes": {
+    "complaints.zip": "b30ca1dbef3c49a127060ddcca20d02c664bfb45f1b03205efae7ca2c3a05595",
+    "recalls.zip": "51c92aaaed0f8afaab35913a7f369eda65840d6e5bc81b0e808b76927367b379"
+  },
+  "same_source_bytes_as_run13": true,
+  "packet_sha256": "d29e97609316140747fc4ca5eb1450d4033e77ddb11a9a4d5830d9735afbff00",
+  "workflow_run_id": 50157337658,
+  "workflow_artifact_id": 17164762426,
+  "workflow_artifact_sha256": "f0eb7a366287f4928ce6387613769470e2dca529f78e900c6d7e1c1beb40bccb",
+  "verified_sample_distribution": {
+    "pairs": 300,
+    "exact_prefix": 150,
+    "near_miss": 150,
+    "pairs_per_year_stratum": 30
+  }
+}

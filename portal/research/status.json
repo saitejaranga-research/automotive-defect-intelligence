@@ -1,8 +1,8 @@
 {
   "historical_evidence": "Complete; initial failed acquisition corrected",
-  "audit_packet": "Generating historical structural review kit",
+  "audit_packet": "Verified: 300 distinct balanced metadata pairs; exact run #13 source bytes; CI run 50157337658",
   "independent_review": "Pending two independent reviewers and adjudication",
-  "prospective_pipeline": "Implemented; pinned-runtime validation pending",
+  "prospective_pipeline": "Initial pinned-runtime tests passed; score/evaluate synthetic fixture passed locally; extended CI encryption check pending",
   "prospective_custody": "Pending custodian public-key configuration and secure storage",
   "prospective_outcomes": "Not yet collected",
   "release": "Release checklist prepared; DOI not assigned",
