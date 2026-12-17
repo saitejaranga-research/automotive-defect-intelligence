@@ -3,7 +3,8 @@ from datetime import datetime, timezone
 ROOT = pathlib.Path("data/raw")
 SOURCES = {
  "complaints.zip": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
- "recalls.zip": "https://static.nhtsa.gov/odi/ffdd/recalls/FLAT_RCL.zip",
+ "recalls.zip": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+ "recalls_dictionary.txt": "https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt",
  "investigations.zip": "https://static.nhtsa.gov/odi/ffdd/inv/FLAT_INV.zip",
  "complaints_dictionary.txt": "https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt",
 }
