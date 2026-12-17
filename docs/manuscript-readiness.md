@@ -7,6 +7,7 @@ This is a retrospective exploratory study. A full historical manuscript can proc
 - [x] Historical model comparisons and negative results preserved; run #1 failed, runs #2–13 succeeded.
 - [x] Exact frozen model artifact and code provenance.
 - [x] Real historical structural audit packet generated and verified: 300 distinct pairs, 150 per stratum, 30 per year/stratum, same source archive bytes as run #13. [CI run 50157337658](https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/50157337658). [Aggregate sample manifest](../portal/research/audit_manifest.json).
+- [x] Independent adjudication and offline archive-verification tooling passed six additional synthetic tests in [CI run 50160686345](https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/50160686345).
 - [ ] Two independent reviewers complete the packet, discrepancies adjudicated and signed attestations retained.
 - [ ] Aggregate audit results reviewed by authors (scope: structural metadata, not causality).
 - [x] All seven pinned-runtime research tests passed, including synthetic end-to-end prospective score/delayed evaluation and GPG encryption/decryption: [CI run 50158717518](https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/50158717518). Real prospective scoring and outcome measurements have not yet occurred.

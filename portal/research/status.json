@@ -1,10 +1,10 @@
 {
   "historical_evidence": "Complete; initial failed acquisition corrected",
   "audit_packet": "Verified: 300 distinct balanced metadata pairs; exact run #13 source bytes; CI run 50157337658",
-  "independent_review": "Pending two independent reviewers and adjudication",
+  "independent_review": "Sai will arrange two independent reviewers and an adjudicator; adjudication tooling tested; real judgments pending",
   "prospective_pipeline": "Verified: seven pinned-runtime tests passed, including synthetic scoring, delayed evaluation and GPG round-trip; CI run 50158717518",
-  "prospective_custody": "Pending custodian public-key configuration and secure storage",
+  "prospective_custody": "Sai designated custodian; secure setup and restore pending; offline archive verifier tested",
   "prospective_outcomes": "Not yet collected",
-  "release": "Release checklist prepared; DOI not assigned",
+  "release": "MIT draft for creator approval; no operative license, release or DOI assigned",
   "manuscript": "Not ready for final manuscript development; audit and author review pending"
 }
