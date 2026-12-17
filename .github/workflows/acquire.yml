@@ -17,6 +17,7 @@ jobs:
           python-version: '3.11'
       - run: python scripts/acquire.py
       - run: python scripts/profile.py
+      - run: python scripts/linkage.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -24,3 +25,4 @@ jobs:
           path: |
             data/raw/manifest.json
             data/raw/profile.json
+            data/raw/linkage.json
