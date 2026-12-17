@@ -19,7 +19,7 @@ jobs:
       - run: python scripts/profile.py
       - run: python scripts/linkage.py
       - run: pip install numpy==2.2.6 scikit-learn==1.6.1 xgboost==2.1.4
-      - run: python scripts/campaign_metrics.py
+      - run: python scripts/diversity.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -28,4 +28,4 @@ jobs:
             data/raw/manifest.json
             data/raw/profile.json
             data/raw/linkage.json
-            data/raw/campaign_metrics.json
+            data/raw/diversity.json
