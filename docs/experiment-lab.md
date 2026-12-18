@@ -10,14 +10,14 @@ The public lab is a reproducibility workbench, not a vehicle safety advisory ser
 - Deterministic reservoir sample, seed 20261218 plus cutoff month, 500 observations without replacement per month from each of the 60 historical monthly cohorts: 30,000 rows, 334 positive labels. Sampling is uniform within months, not weighted across months. Sample AP/AUC are exploratory and not the original full-cohort result.
 - The public replay rows contain cutoff month, ten numeric features, and historical target only. No make/model identifiers, record IDs, complaint narratives, VINs or campaign IDs. Sample labels denote a recall report sharing the normalized cohort/component prefix within 180 days, not a confirmed defect.
 - See the hash-verified [manifest](../portal/lab/manifest.json). The compressed file decompresses to the exact workflow-generated replay JSON.
-- Browser scores were checked against the scikit-learn pipeline on sixty actual historical feature vectors (maximum absolute discrepancy 8.33e-17); average precision and ROC-AUC were checked on all 30,000 sampled rows. No model weights were refitted.
+- [Browser validation CI](https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/50326586125) passed. Browser scores were checked against the scikit-learn pipeline on sixty actual historical feature vectors (maximum absolute discrepancy 8.33e-17); average precision and ROC-AUC were checked on all 30,000 sampled rows. No model weights were refitted.
 
 ## How to use
 
 1. Select historical cutoff year/month, one or all models, and a per-sample-month review budget. Run the replay. Read AP, ROC-AUC, selected rows, budget precision and row recall. The 500-row per-month sample is not the full population, and row recall is not campaign coverage.
 2. Choose a ranked observation and inspect the fitted linear-model decomposition: each standardized input times its coefficient plus the intercept. Contributions describe the model, not causality.
 3. Use hypothetical feature testing to inspect score sensitivity. Hypothetical values have no true outcome.
-4. Download the blank feature CSV template or the 25 historical example rows. For CSV testing, provide cutoff_month as YYYYMM (2021–2025), the ten required feature columns, and optionally a complete 0/1 target_180d column. No extra identifiers or text. Inputs are parsed and scored locally; the application does not upload or retain files. Do not enter personal or current vehicle information.
+4. Download the blank feature CSV template or the 25 historical example rows (five matched and 20 unmatched, four negatives and one positive per historical year; intentionally enriched for interface testing, not representative model evaluation). For CSV testing, provide cutoff_month as YYYYMM (2021–2025), the ten required feature columns, and optionally a complete 0/1 target_180d column. No extra identifiers or text. Inputs are parsed and scored locally; the application does not upload or retain files. Do not enter personal or current vehicle information.
 5. Export JSON experiment configuration/summary and a CSV containing all evaluated features, historical/user-supplied labels (if present) and model scores.
 
 ### Feature schema
