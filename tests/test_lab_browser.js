@@ -29,12 +29,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const csv=(await down('export-csv')).trim().split('\n');assert.equal(csv.length,30001);
  const pos=csv[0].split(',').indexOf('logistic_selected');assert.equal(csv.filter(row=>row.split(',')[pos]==='1').length,600);
  await sel('year','2024');assert.ok(await p.isHidden('#result'));await sel('month','03');await sel('budget','5');await click('run-replay');assert.equal(await p.locator('#rank-body tr').count(),5);
+ const inputs=await down('export-inputs');assert.equal(inputs.trim().split('\n').length,501);
  await click('tab-scenario');assert.ok(await p.isHidden('#result'));await click('run-scenario');await sel('scenario-model','history_only');assert.equal(await p.locator('.contrib-row').count(),4);
  r=JSON.parse(await down('export-json'));assert.equal(r.models.logistic.budget,null);assert.equal(r.configuration.months.length,0);
  await p.fill('#feature-0','30');await click('run-scenario');assert.match(await read('run-error'),/cumulative/);assert.ok(await p.isHidden('#result'));await click('reset-scenario');await fit();
  await click('tab-csv');let example=await down('download-example');let template=await down('download-template');assert.ok(example.startsWith(template));
  let sent=[];p.on('request',q=>{if(q.url().startsWith('http'))sent.push(q.url())});
  const submit=async(text)=>{await p.setInputFiles('#csv-file',{name:'example.csv',mimeType:'text/csv',buffer:Buffer.from(text)});await click('run-csv');};
+ await submit(inputs);await p.waitForSelector('#result');assert.equal(await p.locator('#rank-body tr').count(),5);
  await submit(example);await p.waitForSelector('#result');assert.equal((await p.locator('#run-metrics strong').first().innerText()),'25');
  await submit(example.trim().split('\n').map(l=>l.slice(0,l.lastIndexOf(','))).join('\n'));await p.waitForSelector('#result');assert.match(await read('metric-explanation'),/No target/);await fit();
  await submit('vin,'+example);await p.waitForSelector('#run-error');assert.ok(await p.isHidden('#result'));assert.deepEqual(sent,[]);

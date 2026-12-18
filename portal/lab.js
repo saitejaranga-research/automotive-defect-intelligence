@@ -76,6 +76,7 @@ function showRun(run){
   $('bar-caption').textContent=labeled?'Average precision · relative bar lengths':'';
   $('metric-explanation').textContent=labeled?'Average precision and ROC-AUC use the supplied labels. Review limits apply within each month, up to the available rows. Row recall measures the share of matched rows selected. A dash indicates an undefined metric.':'No target column supplied. Models scored and ranked your rows locally; outcome metrics are unavailable.';
  }
+ $('export-inputs').hidden=run.kind==='Hypothetical scenario';
  $('rank-panel').hidden=run.kind==='Hypothetical scenario';
  const sel=$('rank-model');sel.replaceChildren();names.forEach(n=>option(sel,n,modelData.models[n].label));
  if(run.kind==='Hypothetical scenario')explain(0,first);else renderRank();
@@ -123,6 +124,14 @@ $('export-json').addEventListener('click',()=>{if(!activeRun)return;const r=acti
  const result={type:r.kind,created_utc:r.created_utc,frozen_archive_sha256:modelData.archive_sha256,replay_sha256:r.kind==='Historical replay'?manifest.replay_sha256:null,replay_source_sha256:r.kind==='Historical replay'?replay.source_sha256:null,configuration:{models:r.names,tie_rule:'input order',n:r.rows.length,months:[...new Set(r.rows.map(v=>v.month).filter(Boolean))],budget_per_month:r.kind==='Hypothetical scenario'?null:r.budget},models,interpretation:r.subtitle};
  if(r.kind==='Hypothetical scenario')result.scenario={features:Object.fromEntries(C.FEATURES.map((f,i)=>[f,r.rows[0].x[i]])),scores:Object.fromEntries(r.names.map(n=>[n,C.detail(modelData.models[n],r.rows[0].x)]))};
  download('ADI_experiment_report.json','application/json',JSON.stringify(result,null,2)+'\n');
+});
+$('export-inputs').addEventListener('click',()=>{
+ const r=activeRun;
+ if(!r||r.kind==='Hypothetical scenario')return;
+ const labeled=r.rows[0].label!==null;
+ const lines=[['cutoff_month',...C.FEATURES,...(labeled?['target_180d']:[])].join(',')];
+ for(const row of r.rows)lines.push([row.month,...row.x,...(labeled?[row.label]:[])].join(','));
+ download('ADI_experiment_inputs.csv','text/csv',lines.join('\n')+'\n');
 });
 $('export-csv').addEventListener('click',()=>{if(!activeRun)return;const r=activeRun;const scenario=r.kind==='Hypothetical scenario';
  const lines=[['sample_id','cutoff_month',...C.FEATURES,'target_180d',...r.names.flatMap(n=>scenario?[n+'_score']:[n+'_score',n+'_rank_in_month',n+'_selected'])].join(',')];
