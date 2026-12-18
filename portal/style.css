@@ -163,3 +163,5 @@ footer { border-top: 1px solid var(--line); background: #0b111d; color: var(--mu
   .actions .button { padding: 11px 15px; font-size: .84rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media (max-width:530px){.nav nav{gap:8px;flex-wrap:wrap}.nav nav a{font-size:.75rem}}

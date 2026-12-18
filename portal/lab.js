@@ -1,0 +1,139 @@
+'use strict';
+const C=window.ADILabCore,$=id=>document.getElementById(id);
+const N=n=>n==null?'—':n.toLocaleString('en-US');
+const P=n=>n==null?'—':(n*100).toFixed(2)+'%';
+const F=n=>n==null?'—':n.toFixed(3);
+const S=n=>n==null?'—':n.toFixed(6);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const labels=['Complaints · 30 days','Complaints · 90 days','Complaints · 180 days','Complaints · 365 days','Complaint growth','Model age (years)','Prior component history','Prior vehicle history','Recent component history','Recent vehicle history'];
+const defaults=[2,4,7,12,1,6,2,5,1,3];
+const modes=['replay','scenario','csv'];
+let mode='replay',modelData,replay,manifest,historicalRows,activeRun,ready=false;
+const archiveExpected='94386b603f021e000fc16a6c57b885d30a8330436f22a11a293fd93a6b138569';
+function setError(message){$('run-error').textContent=message||'';$('run-error').hidden=!message;}
+function download(name,type,content){const a=el('a');const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);}
+function metric(value,label){const card=el('div',undefined,'lab-metric');card.append(el('strong',value),el('span',label));return card;}
+function option(select,value,label){select.append(new Option(label,value));}
+function rowsTable(id,rows){const box=$(id);box.replaceChildren();for(const row of rows){const tr=el('tr');for(const x of row){const td=el('td');if(x instanceof Node)td.append(x);else td.textContent=x;tr.append(td);}box.append(tr);}}
+function status(text,cls){const n=$('load-state');n.textContent=text;n.className='lab-status '+(cls||'');}
+async function fetched(name){const r=await fetch('lab/'+name);if(!r.ok)throw Error('Could not load '+name);return r;}
+async function sha(bytes){if(!crypto.subtle)throw Error('A secure HTTPS browser is required for checksum verification');const b=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');}
+function decode(buf){return JSON.parse(new TextDecoder().decode(buf));}
+function selectMode(next){
+ mode=next;for(const m of modes){$('tab-'+m).setAttribute('aria-selected',String(m===next));$('tab-'+m).tabIndex=m===next?0:-1;$('panel-'+m).hidden=m!==next;}
+ $('budget-field').hidden=next==='scenario';setError('');
+}
+for(const m of modes){$('tab-'+m).addEventListener('click',()=>selectMode(m));
+ $('tab-'+m).addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=modes.indexOf(m);const next=e.key==='Home'?modes[0]:e.key==='End'?modes.at(-1):modes[(i+(e.key==='ArrowRight'?1:2))%3];selectMode(next);$('tab-'+next).focus();});}
+function makeScenario(){
+ const box=$('scenario-fields');C.FEATURES.forEach((f,i)=>{const label=el('label',labels[i],'lab-field');const v=el('input');v.type='number';v.id='feature-'+i;v.value=defaults[i];v.step=i===4?'0.5':'1';if(i===4)v.readOnly=true;if(i!==4&&i!==5)v.min='0';label.append(v);box.append(label);v.addEventListener('input',updateGrowth);});
+}
+function updateGrowth(){const a=Number($('feature-0').value),b=Number($('feature-1').value);$('feature-4').value=a-(b-a)/2;}
+$('reset-scenario').addEventListener('click',()=>{defaults.forEach((v,i)=>$('feature-'+i).value=v);updateGrowth();});
+$('download-template').addEventListener('click',()=>download('ADI_historical_feature_template.csv','text/csv',['cutoff_month',...C.FEATURES,'target_180d'].join(',')+'\n'));
+$('download-example').addEventListener('click',()=>{if(!ready)return;const header=['cutoff_month',...C.FEATURES,'target_180d'];const sample=historicalRows.slice(0,25);download('ADI_historical_example.csv','text/csv',[header.join(','),...sample.map(r=>[r.month,...r.x,r.label].join(','))].join('\n')+'\n');});
+$('csv-file').addEventListener('change',()=>{const f=$('csv-file').files[0];$('csv-note').textContent=f?f.name+' · '+N(f.size)+' bytes. Processed locally.':'Your file is read locally, not uploaded or retained.';$('run-csv').disabled=!ready||!f;});
+function selectedNames(){const val=$('model').value;return val==='all'?Object.keys(modelData.models).sort((a,b)=>['graph_logistic','logistic','history_only'].indexOf(a)-['graph_logistic','logistic','history_only'].indexOf(b)):[val];}
+function replaySelection(){const y=$('year').value,m=$('month').value;return historicalRows.filter(r=>(y==='all'||r.month.startsWith(y))&&(m==='all'||r.month.endsWith(m)));}
+function updateSelection(){
+ if(!ready)return;const rs=replaySelection(),n=rs.reduce((s,r)=>s+r.label,0);$('sample-note').textContent=N(rs.length)+' sampled cohort-month observations · '+N(n)+' positive matches · '+N(new Set(rs.map(r=>r.month)).size)+' months.';
+}
+$('year').addEventListener('change',updateSelection);$('month').addEventListener('change',updateSelection);
+function showBars(node,vals){node.replaceChildren();const max=Math.max(...vals.map(v=>v[1]??0),.000001);for(const [name,v] of vals){const row=el('div',undefined,'model-bar'),track=el('div',undefined,'track'),bar=el('div',undefined,'bar');bar.style.width=((v??0)/max*100)+'%';track.append(bar);row.append(el('span',name),track,el('strong',P(v)));node.append(row);}}
+function head(cols){const tr=el('tr');cols.forEach(c=>tr.append(el('th',c)));$('model-head').replaceChildren(tr);}
+function showRun(run){
+ activeRun=run;$('result-empty').hidden=true;$('result').hidden=false;setError('');$('run-kind').textContent=run.kind;$('run-title').textContent=run.title;$('run-subtitle').textContent=run.subtitle;
+ const names=run.names,first=names[0],base=run.data[first];const labeled=base.metrics.positive!==null;
+ const metricsBox=$('run-metrics');metricsBox.replaceChildren();
+ if(run.kind==='Hypothetical scenario'){metricsBox.append(metric(N(names.length),'Models executed'),metric(S(base.scores[0]),modelData.models[first].label+' score'),metric('10','Features'),metric('No','Observed outcome'));}else{
+ metricsBox.append(metric(N(run.rows.length),'Evaluated observations'),metric(N(base.metrics.positive),'Positive targets'),metric(P(base.metrics.prevalence),'Positive rate'),metric(N(base.budget.months),'Months'));}
+ const body=$('model-body');body.replaceChildren();
+ if(run.kind==='Hypothetical scenario'){
+  head(['Model','Ranking score','Model logit']);
+  for(const n of names){let d=C.detail(modelData.models[n],run.rows[0].x);const tr=el('tr',undefined,n==='graph_logistic'?'candidate':'');[modelData.models[n].label,S(d.score),F(d.logit)].forEach(v=>tr.append(el('td',v)));body.append(tr);}
+  $('model-bars').replaceChildren();$('metric-explanation').textContent='Hypothetical inputs: no ground-truth target, average precision, ROC-AUC or alert-budget outcome is computed.';
+ }else{
+  head(['Frozen model','Avg. precision','ROC-AUC','Selected','Budget precision','Row recall']);
+  for(const n of names){const v=run.data[n],tr=el('tr',undefined,n==='graph_logistic'?'candidate':'');[modelData.models[n].label,P(v.metrics.ap),F(v.metrics.auc),N(v.budget.selected),P(v.budget.precision),P(v.budget.row_recall)].forEach(s=>tr.append(el('td',s)));body.append(tr);}
+  if(labeled)showBars($('model-bars'),names.map(n=>[modelData.models[n].label,run.data[n].metrics.ap]));else $('model-bars').replaceChildren();
+  $('metric-explanation').textContent=labeled?'Average precision and ROC-AUC use historical target labels. Review budget is applied per selected sample month; row recall is not unique campaign coverage.':'No target column supplied. Models scored and ranked your rows locally; outcome metrics are unavailable.';
+ }
+ $('rank-panel').hidden=run.kind==='Hypothetical scenario';
+ const sel=$('rank-model');sel.replaceChildren();names.forEach(n=>option(sel,n,modelData.models[n].label));
+ if(run.kind==='Hypothetical scenario')explain(0,first);else renderRank();
+}
+function explain(i,name){
+ const row=activeRun.rows[i],m=modelData.models[name],d=C.detail(m,row.x);
+ $('explain-subtitle').textContent=m.label+' · '+row.id+(row.month?' · '+row.month.slice(0,4)+'-'+row.month.slice(4):'');
+ $('explain-summary').replaceChildren(metric(S(d.score),'Ranking score'),metric(F(d.logit),'Total logit'),metric(F(d.intercept),'Intercept'));
+ const sorted=[...d.terms].sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution));const max=Math.max(1e-8,...sorted.map(x=>Math.abs(x.contribution)));
+ const box=$('contributions');box.replaceChildren();
+ for(const t of sorted){const r=el('div',undefined,'contrib-row'),track=el('div',undefined,'contrib-track'),bar=el('div',undefined,'contrib-bar '+(t.contribution>=0?'positive':'negative'));
+ const size=Math.abs(t.contribution)/max*49;bar.style.width=size+'%';bar.style.left=(t.contribution>=0?50:50-size)+'%';track.append(bar);
+ const label=el('span',labels[C.FEATURES.indexOf(t.feature)]+' ('+N(t.value)+')');r.append(label,track,el('strong',(t.contribution>=0?'+':'')+F(t.contribution)));box.append(r);}
+}
+function renderRank(){
+ const name=$('rank-model').value,run=activeRun,scores=run.data[name].scores;
+ const sorted=C.order(scores).slice(0,12),box=$('rank-body');box.replaceChildren();
+ for(const i of sorted){const r=run.rows[i],tr=el('tr');tr.append(el('td',r.id),el('td',r.month.slice(0,4)+'-'+r.month.slice(4)),el('td',S(scores[i])),el('td',r.label===1?'Matched':r.label===0?'No match':'Unlabeled',r.label===1?'yes':'no'));
+ const last=el('td'),b=el('button','Explain','row-explain');b.type='button';b.addEventListener('click',()=>{explain(i,name);$('explain-panel').scrollIntoView({block:'nearest'});});last.append(b);tr.append(last);box.append(tr);}
+ if(sorted.length)explain(sorted[0],name);
+}
+$('rank-model').addEventListener('change',renderRank);
+function execute(rows,kind,title,subtitle,limit){
+ const names=selectedNames();const data=C.evaluate(rows,modelData.models,names,limit);
+ showRun({kind,title,subtitle,rows,names,data,budget:limit,created_utc:new Date().toISOString()});
+}
+function safeRun(fn){setError('');try{fn();}catch(e){setError(e.message);}}
+$('run-replay').addEventListener('click',()=>safeRun(()=>execute(replaySelection(),'Historical replay','Historical replay results','Sample-specific metrics · 180-day matched recall label · no model retraining',Number($('budget').value))));
+$('run-scenario').addEventListener('click',()=>safeRun(()=>{
+ const x=C.FEATURES.map((f,i)=>{const v=$('feature-'+i).value;if(v.trim()==='')throw Error('Complete all feature fields');return Number(v);});C.validate(x);
+ execute([{id:'Hypothetical scenario',month:'',x,label:null}],'Hypothetical scenario','Scenario score comparison','User-entered illustrative values · not a real vehicle or measured finding',1);
+}));
+$('run-csv').addEventListener('click',async()=>{setError('');try{const f=$('csv-file').files[0];if(!f)throw Error('Select a CSV');if(f.size>8*1024*1024)throw Error('CSV exceeds 8 MB');const rows=C.parseCSV(await f.text());execute(rows,'Local CSV','Custom dataset results','Local feature dataset · '+(rows[0].label===null?'unlabeled':'user-supplied labels')+' · no file uploaded',Number($('budget').value));}catch(e){setError(e.message);}});
+$('export-json').addEventListener('click',()=>{if(!activeRun)return;const r=activeRun,models={};for(const n of r.names){const v=r.data[n];models[n]={label:modelData.models[n].label,joblib_sha256:modelData.models[n].joblib_sha256,...v.metrics,budget:{...v.budget,indices:undefined}};}
+ const result={type:r.kind,created_utc:r.created_utc,frozen_archive_sha256:modelData.archive_sha256,replay_sha256:r.kind==='Historical replay'?manifest.replay_sha256:null,replay_source_sha256:r.kind==='Historical replay'?replay.source_sha256:null,configuration:{n:r.rows.length,months:[...new Set(r.rows.map(v=>v.month))],budget_per_month:r.kind==='Hypothetical scenario'?null:r.budget},models,interpretation:r.subtitle};
+ if(r.kind==='Hypothetical scenario')result.scenario={features:Object.fromEntries(C.FEATURES.map((f,i)=>[f,r.rows[0].x[i]])),scores:Object.fromEntries(r.names.map(n=>[n,C.detail(modelData.models[n],r.rows[0].x)]))};
+ download('ADI_experiment_report.json','application/json',JSON.stringify(result,null,2)+'\n');
+});
+$('export-csv').addEventListener('click',()=>{if(!activeRun)return;const r=activeRun;const lines=[['sample_id','cutoff_month',...C.FEATURES,'target_180d',...r.names.map(n=>n+'_score')].join(',')];r.rows.forEach((v,i)=>lines.push([v.id,v.month,...v.x,v.label??'',...r.names.map(n=>r.data[n].scores[i].toPrecision(16))].join(',')));download('ADI_experiment_scores.csv','text/csv',lines.join('\n')+'\n');});
+function renderExplorer(){
+ const year=$('explorer-year').value,cat=$('component').value,groups=new Map();
+ for(const r of replay.components){if(year!=='all'&&String(r.year)!==year)continue;if(cat!=='all'&&r.component!==cat)continue;const v=groups.get(r.component)||[0,0];v[0]+=r.observations;v[1]+=r.positive;groups.set(r.component,v);}
+ rowsTable('component-body',[...groups.entries()].sort((a,b)=>b[1][0]-a[1][0]).map(([k,v])=>[k,N(v[0]),N(v[1])+' · '+P(v[1]/v[0])]));
+ const years=new Map();for(const m of replay.months){const y=m.month.slice(0,4);years.set(y,(years.get(y)||0)+m.population);}
+ const max=Math.max(...years.values()),box=$('year-bars');box.replaceChildren();
+ for(const [y,n] of years){const row=el('div',undefined,'model-bar'),track=el('div',undefined,'track'),bar=el('div',undefined,'bar');bar.style.width=(n/max*100)+'%';track.append(bar);row.append(el('span',y),track,el('strong',N(n)));box.append(row);}
+}
+$('explorer-year').addEventListener('change',renderExplorer);$('component').addEventListener('change',renderExplorer);
+async function init(){
+ makeScenario();selectMode('replay');
+ try{
+  manifest=await (await fetched('manifest.json')).json();
+  const modelBytes=await (await fetched('models.json')).arrayBuffer();
+  if(await sha(modelBytes)!==manifest.models_sha256)throw Error('Frozen parameter export checksum mismatch');
+  modelData=decode(modelBytes);if(modelData.archive_sha256!==archiveExpected||manifest.archive_sha256!==archiveExpected||JSON.stringify(modelData.features)!==JSON.stringify(C.FEATURES))throw Error('Frozen model provenance mismatch');
+  if(typeof DecompressionStream==='undefined')throw Error('Use a current Chrome, Safari or Firefox version to open the compressed historical replay sample');
+  const replayResponse=await fetched('replay.json.gz'),packed=await replayResponse.arrayBuffer();
+  if(await sha(packed)!==manifest.replay_gzip_sha256)throw Error('Compressed sample checksum mismatch');
+  const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const raw=await new Response(stream).arrayBuffer();if(await sha(raw)!==manifest.replay_sha256)throw Error('Historical sample checksum mismatch');
+  replay=decode(raw);if(replay.rows.length!==manifest.sample_size||replay.archive_sha256!==archiveExpected)throw Error('Historical sample structure mismatch');
+  let maxDelta=0;for(const p of modelData.parity)for(const [n,v] of Object.entries(p.scores))maxDelta=Math.max(maxDelta,Math.abs(C.detail(modelData.models[n],p.features).score-v));
+  if(maxDelta>1e-10)throw Error('Frozen model browser parity failed');
+  historicalRows=replay.rows.map((r,i)=>({id:'S-'+String(i+1).padStart(5,'0'),month:String(r[0]),x:r.slice(1,-1),label:r.at(-1)}));
+  const revision=replay.same_source_bytes_as_run13?'exact original source bytes':'later, revised NHTSA source bytes';
+  const date=Object.values(replay.source_retrieved_utc)[0].slice(0,10);
+  status('Verified frozen model parameters and '+N(replay.sample_size)+' historical replay rows · '+date+' snapshot · '+revision+'.','verified');
+  $('hero-models').textContent=N(Object.keys(modelData.models).length);$('hero-sample').textContent=N(replay.sample_size);
+  $('model-hash').textContent=modelData.archive_sha256;$('snapshot-status').textContent=date+' · '+revision;$('replay-hash').textContent=manifest.replay_sha256;
+  $('population-note').textContent=N(replay.population)+' eligible cohort-month observations ('+N(replay.population_positive)+' matched targets) in the '+date+' replay snapshot. Original run #13: '+N(replay.run13_population)+' observations. Category counts are aggregate; no sample row identifies a vehicle.';
+  if(manifest.lab_workflow_run_id)$('lab-workflow').href='https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/'+manifest.lab_workflow_run_id;
+  for(let y=2021;y<=2025;y++){option($('year'),String(y),String(y));option($('explorer-year'),String(y),String(y));}
+  for(let m=1;m<=12;m++)option($('month'),String(m).padStart(2,'0'),new Date(2021,m-1,1).toLocaleString('en-US',{month:'long'}));
+  [...new Set(replay.components.map(r=>r.component))].sort().forEach(c=>option($('component'),c,c));
+  ready=true;for(const k of ['run-replay','run-scenario','download-example'])$(k).disabled=false;$('run-csv').disabled=!$('csv-file').files[0];
+  updateSelection();renderExplorer();
+ }catch(e){status('Evidence unavailable or failed verification: '+e.message,'error');$('result-empty').querySelector('p').textContent='The lab will not run on unverified evidence. See the research record and source repository.';console.error(e);}
+}
+init();

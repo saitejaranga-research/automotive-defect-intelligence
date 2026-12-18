@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "sample_design": "Deterministic simple random reservoir sample without replacement within each historical month; 500 per month; no weighting or identity",
+  "seed": 20261218,
+  "archive_sha256": "94386b603f021e000fc16a6c57b885d30a8330436f22a11a293fd93a6b138569",
+  "source_sha256": {
+    "complaints.zip": "bbd769b7049c76b3795ad6ee19e17750e8b0ef74e48106eb335a73de0ee33ad5",
+    "recalls.zip": "c5221a2258859644d80faa7c09a83068ed8a67ba431125c789df89c48ccdc89b"
+  },
+  "population": 1562158,
+  "population_positive": 16865,
+  "run13_population": 1562158,
+  "run13_population_positive": 16865,
+  "same_source_bytes_as_run13": false,
+  "source_retrieved_utc": {
+    "complaints.zip": "2026-12-18T15:21:56.651960+00:00",
+    "recalls.zip": "2026-12-18T15:21:57.032574+00:00"
+  },
+  "run13_source_sha256": {
+    "complaints.zip": "b30ca1dbef3c49a127060ddcca20d02c664bfb45f1b03205efae7ca2c3a05595",
+    "recalls.zip": "51c92aaaed0f8afaab35913a7f369eda65840d6e5bc81b0e808b76927367b379"
+  },
+  "sample_size": 30000,
+  "sample_positive": 334,
+  "row_columns": [
+    "cutoff_month",
+    "count30",
+    "count90",
+    "count180",
+    "count365",
+    "growth",
+    "model_age",
+    "prior_component_campaign_date_pairs",
+    "prior_vehicle_campaign_date_pairs",
+    "recent_component_campaign_date_pairs",
+    "recent_vehicle_campaign_date_pairs",
+    "target_180d"
+  ],
+  "reference_sample_metrics": {
+    "graph_logistic": {
+      "ap": 0.053268398415292434,
+      "auc": 0.8265406758114594
+    },
+    "logistic": {
+      "ap": 0.03633568116602568,
+      "auc": 0.7767711559958355
+    },
+    "history_only": {
+      "ap": 0.041962731571333636,
+      "auc": 0.736977622318903
+    }
+  },
+  "models_sha256": "9422a071b373fde197a369b06cb3ab7e9d44c7d9384c8eb294bc3bce6111d33f",
+  "replay_sha256": "96691188f4d783746c6758af0bfe6fac9465845899276d8a0e964c1f91cc6221",
+  "source_run_id": 50136916543,
+  "replay_gzip_sha256": "2f34304d2a93f243122fcdbe2a42bd7ea6eec13943185ed5aba9b0ae493f7218",
+  "lab_workflow_run_id": 50325528808,
+  "lab_workflow_artifact_id": 17239922632,
+  "lab_workflow_artifact_sha256": "a4b1f69de172d0387de6279bc457231b09d8949810e2e825708de7dde699d373",
+  "previous_failed_exact_snapshot_run": 50325167228,
+  "browser_parity_status": "Verified against scikit-learn predictions on 60 historical fixture rows, AP and AUC over the complete replay sample of 30,000 rows"
+}

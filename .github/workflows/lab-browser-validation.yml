@@ -1,0 +1,38 @@
+name: ADI Browser Lab Validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lab-browser-validation.yml'
+      - 'portal/lab/**'
+      - 'portal/lab-core.js'
+      - 'portal/lab.js'
+      - 'tests/test_lab_core.js'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check portal/lab.js
+      - name: Verify artifact checksums and compare browser scores and metrics with pinned Python reference
+        run: |
+          mkdir -p /tmp/adi-lab-check
+          cp portal/lab/models.json /tmp/adi-lab-check/
+          gzip -dc portal/lab/replay.json.gz > /tmp/adi-lab-check/replay.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          m=json.load(open('portal/lab/manifest.json'))
+          def check(path,expected):
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==expected,path
+          check('portal/lab/models.json',m['models_sha256'])
+          check('portal/lab/replay.json.gz',m['replay_gzip_sha256'])
+          check('/tmp/adi-lab-check/replay.json',m['replay_sha256'])
+          PY
+          node tests/test_lab_core.js /tmp/adi-lab-check

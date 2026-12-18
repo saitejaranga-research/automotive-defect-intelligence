@@ -23,13 +23,17 @@ Historical runs 1–13 are recorded: initial acquisition failed, corrected run 2
 
 ## Public research portal
 
-The dependency-free frontend serves verified aggregate metrics only, without publishing complaint narratives, personal identifiers, raw records, or model-level current risk estimates. Run locally:
+The dependency-free frontend serves verified aggregate metrics and an identifier-free historical replay feature sample, without publishing complaint narratives, personal identifiers, raw records, or model-level current risk estimates. Run locally:
 
 ```sh
 python -m http.server 8000 --directory portal
 ```
 
 Then visit http://localhost:8000. Deployment: Render static site, publish directory `portal`, build command `python -m json.tool portal/evidence.json > /dev/null && node --check portal/app.js`.
+
+## Interactive historical experiment lab
+
+Open [the browser lab](https://adi.saitejaranga.com/lab.html). Three archived logistic pipelines execute locally from the verified parameter export; 30,000 historical sample rows from the 18 December 2026 revised source snapshot are available for replay. The source archive bytes differ from run #13, despite identical reconstructed population and positive totals. See [lab reproduction protocol](docs/experiment-lab.md). No external request is made for custom data or scenario scoring.
 
 ## Interpretation
 
