@@ -45,3 +45,17 @@ python -m http.server 8000 --directory portal
 ```
 
 Open http://localhost:8000/lab.html in a modern browser supporting Web Crypto and DecompressionStream. On boot the site checks parameter, compressed replay and decompressed payload SHA-256 plus numerical parity. Results and uploaded features remain local to the browser. Nothing is an independent prospective performance finding, calibrated defect probability or official recall determination.
+
+## Reviewer checks for the December 2026 analysis
+
+1. Open **Check the study results**. At 500 monthly reviews, 60 months give 30,000 selections per ranking from 1,562,158 eligible rows. Combined and complaints + age select 2,789 and 1,729 matching rows and cover 332 and 436 of 1,312 eligible campaigns. Increasing the limit from 100 to 500 adds 233 and 339 unique campaigns. Download the comparison CSV for all three budgets. These differences are computed from archived aggregates. No row-level campaign assignments are reconstructed.
+2. Return to **Historical replay** and choose **Run reference replay**. On the separate sample of 500 rows from each of 60 months, the 10-per-month setting selects 600 rows. Expect 42 combined hits, 32 for complaints + age and 42 for history. Average precision should round to 5.33%, 3.63% and 4.20%, respectively. Changing the review limit changes selection metrics, not pooled AP.
+3. Inspect the monthly selections. The lab sorts within each month and uses input order for equal scores. It displays the 12 highest scores among selected rows across the requested months. The range counts how many matches could be selected across all months if only boundary ties were resolved differently. For complaints + age the reference range is 31–33. CSV rank and selection columns cover all inputs. Use the input template for imports, not the enriched results CSV.
+4. Switch to scenario testing and change the explanation model. No outcome statistics apply. In CSV mode, omit the entire target column for unlabeled inputs. A change to inputs or mode invalidates prior results. CSV contents are read only in the current browser.
+5. In the data explorer, year and component filters update both charts. These are aggregate counts from the revised snapshot, not filters on the anonymous sample.
+
+Model keys in archived files are unchanged. The combined model (graph_logistic) adds four history counts to the complaint windows, growth and model age in logistic. History alone uses only the four counts. The outcome date is when NHTSA received a matching Part 573 report. It does not establish a shared physical cause.
+
+## End-to-end browser test
+
+Serve the portal on 127.0.0.1 port 8212. With Playwright and Chromium installed, run `node tests/test_lab_browser.js`. The CI job uses the runner's Chrome. The test only uses local fixtures and intentionally checks the response to a corrupt parameter file.

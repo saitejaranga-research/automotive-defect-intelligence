@@ -165,3 +165,16 @@ footer { border-top: 1px solid var(--line); background: #0b111d; color: var(--mu
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 @media (max-width:530px){.nav nav{gap:8px;flex-wrap:wrap}.nav nav a{font-size:.75rem}}
+@media (max-width: 950px) {
+  .nav, .nav nav { flex-wrap: wrap; }
+  .nav { padding-block: 12px; gap: 12px; }
+  .nav nav { order: 3; width: 100%; gap: 8px 16px; }
+  .nav nav a { font-size: .8rem; }
+  .nav .brand { min-width: 0; }
+}
+@media (max-width: 530px) {
+  .nav nav { gap: 7px; }
+  .nav nav a {font-size:.75rem}
+  .wrapper, .panel, .section-heading, .control {min-width:0;overflow-wrap:anywhere}
+  .control select {max-width:100%}
+}

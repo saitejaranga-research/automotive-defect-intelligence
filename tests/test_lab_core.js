@@ -38,3 +38,29 @@ if(process.argv[2]){
  console.log('Verified browser AP and ROC-AUC against scikit-learn on',rows.length,'actual sample rows');
 }
 console.log('ADI browser core tests passed');
+
+const archive=require('../portal/evidence.json');
+for(const [limit,h,c,extra] of [[100,398,2,99],[500,1060,-104,233],[1000,1875,-87,224]]){
+ const v=C.compareArchive(archive,limit);
+ assert.deepEqual([v.positive_delta,v.campaign_delta,v.compare[0].additional_campaigns],[h,c,extra]);
+}
+assert.throws(()=>C.compareArchive(archive,250));
+assert.throws(()=>C.validate([1,2,3,4,.5,6,3,4,0,3]),/Older/);
+assert.throws(()=>C.metrics([1],[NaN]));
+assert.deepEqual(b.ranks,[1,2,1]);
+assert.equal(C.budget(noLabels,[.9],1).hit_range,null);
+const ties=C.budget([{month:'202101',label:1},{month:'202101',label:0},{month:'202101',label:1}],[.8,.8,.8],2);
+assert.deepEqual(ties.hit_range,[1,2]);
+assert.equal(ties.tied_months,1);
+assert.deepEqual(ties.indices,[0,1]);
+if(process.argv[2]){
+ const {models}=JSON.parse(fs.readFileSync(process.argv[2]+'/models.json'));
+ const {rows}=JSON.parse(fs.readFileSync(process.argv[2]+'/replay.json'));
+ const evaluated=C.evaluate(rows.map(r=>({month:r[0],x:C.validate(r.slice(1,-1)),label:r.at(-1)})),models,Object.keys(models),10);
+ for(const [key,hits,low,high,tied] of [['graph_logistic',42,42,42,0],['logistic',32,31,33,10],['history_only',42,42,43,5]]){
+  const b=evaluated[key].budget;
+  assert.deepEqual([b.selected,b.hits,...b.hit_range,b.tied_months],[600,hits,low,high,tied]);
+  assert.ok(b.indices.every(idx=>b.ranks[idx]<=10));
+ }
+}
+console.log('Verified historical campaign comparisons, monthly ranks and boundary ties');

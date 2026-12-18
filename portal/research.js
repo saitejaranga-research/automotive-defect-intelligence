@@ -1,6 +1,7 @@
 'use strict';
 const id=x=>document.getElementById(x),make=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const pct=n=>(100*n).toFixed(2)+'%',fmt=n=>n.toLocaleString('en-US');
+const displayNames={logistic:'Complaints + age',graph_logistic:'Combined',graph_boosting:'Combined trees',hist_gradient_boosting:'Counts + age trees',graph_local_symptoms:'Combined + symptoms'};
 const base='https://github.com/saitejaranga-research/automotive-defect-intelligence';
 function bars(target,data,max,format){
  const box=id(target);box.replaceChildren();
@@ -20,7 +21,7 @@ async function init(){
  }
  function renderVariants(){
  const key=id('variant-metric').value,ap=key.endsWith('_ap');
- bars('variant-chart',data.models.map(m=>[m.name,m[key],m.key==='graph_logistic']).sort((a,b)=>b[1]-a[1]),ap?.08:1,ap?pct:n=>n.toFixed(3));
+ bars('variant-chart',data.models.map(m=>[displayNames[m.key]||m.name,m[key],m.key==='graph_logistic']).sort((a,b)=>b[1]-a[1]),ap?.08:1,ap?pct:n=>n.toFixed(3));
  }
  id('run-filter').addEventListener('change',renderRuns);id('variant-metric').addEventListener('change',renderVariants);renderRuns();renderVariants();
  const bootstrap=data.reports['9']['uncertainty.json'].paired_cluster_bootstrap;

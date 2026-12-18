@@ -13,3 +13,20 @@
 .lab-dl{font-size:.83rem}.lab-dl dt{color:var(--muted);margin-top:10px}.lab-dl dd{margin:3px 0;word-break:break-all;font-family:var(--mono);font-size:.78rem}.lab-list{padding-left:19px;color:var(--muted);font-size:.9rem}.lab-list li{margin:8px 0}.two .panel{min-width:0}.table-wrap{overflow:auto}#component-body td:first-child{font-size:.78rem;min-width:115px}#component-body td{font-size:.83rem}
 @media(max-width:850px){.work-grid{grid-template-columns:1fr}.lab-controls{padding:18px}.scenario-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-facts{gap:13px}.lab-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-section-head{flex-wrap:wrap}}
 @media(max-width:530px){.lab-hero{padding:38px 0 28px}.lab-section{padding:33px 0}.lab-tabs button{font-size:.76rem;padding:10px 8px;flex:1}.result-top{flex-direction:column}.scenario-fields{grid-template-columns:1fr 1fr}.lab-results .panel{padding:13px}.model-bar{grid-template-columns:96px minmax(20px,1fr) 56px}.contrib-row{grid-template-columns:107px minmax(20px,1fr) 48px}.lab-metric strong{font-size:1.23rem}.nav nav{gap:7px;flex-wrap:wrap}.nav nav a{font-size:.75rem}.lab-facts{display:grid;grid-template-columns:1fr 1fr}.explain-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.explain-summary .lab-metric{padding:8px}.explain-summary .lab-metric strong{font-size:.95rem}}
+#workbench,#archive,#result{scroll-margin-top:90px}
+#result:focus{outline:none}
+#baseline{align-self:flex-start;margin-top:1rem;cursor:pointer}
+#archive .lab-field{flex:0 0 200px;margin-top:0}
+#archive .panel{margin:18px 0}
+#archive h3,#bar-caption{color:var(--accent)}
+#archive table{min-width:710px;width:100%}
+#archive td,#archive th{text-align:right;font-variant-numeric:tabular-nums;padding:12px 9px}
+#archive td:first-child,#archive th:first-child{text-align:left}
+#archive-download{cursor:pointer}
+#model-results .table-wrap,#rank-panel .table-wrap{overflow:auto}
+#model-results table{min-width:525px}
+#rank-panel table{min-width:495px}
+#bar-caption:empty{display:none}
+.lab-metric strong{overflow-wrap:anywhere}
+.lab-field,.lab-controls,.scenario-fields,.lab-controls section{min-width:0}
+@media(max-width:530px){#archive .panel{padding:14px}#archive .lab-field{flex-basis:100%}.lab-tabs button{min-width:0}#workbench .lab-tabs{gap:1px}}

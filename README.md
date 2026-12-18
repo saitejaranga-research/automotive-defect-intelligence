@@ -1,8 +1,8 @@
 # Automotive Defect Intelligence (ADI)
 
-Independent research by Sai Teja Ranga on temporal recall-related risk ranking with public US NHTSA archives. ADI evaluates an exact-key linkage approach and temporal graph-derived recall-history features against simpler baselines.
+Independent research by Sai Teja Ranga on temporal recall-related risk ranking with public US NHTSA archives. ADI evaluates an exact-key linkage approach and temporal graph-derived recall-history features against simpler baselines. [Reproduce the reviewer checks](docs/experiment-lab.md#reviewer-checks-for-the-december-2026-analysis) or [compare the archived campaign totals](https://adi.saitejaranga.com/lab.html#archive).
 
-## Research status — 17 December 2026
+## Research status — 18 December 2026
 
 Historical runs 1–13 are recorded: initial acquisition failed, corrected run 2 and runs 3–13 succeeded. Candidate and comparators were archived in [experiment 13](evidence/run-13/README.md). The 2021–2025 period was used repeatedly for model development; it is not a disjoint confirmatory test. A prospective cohort is planned to begin on 31 December 2026. No prospective results exist yet. The prospective capture workflow is disabled until the archive custodian is configured.
 

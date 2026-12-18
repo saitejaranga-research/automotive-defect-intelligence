@@ -1,5 +1,5 @@
 'use strict';
-const models=[['graph_logistic','Graph logistic'],['history_only','History only'],['logistic','Complaint logistic'],['graph_boosting','Graph boosting'],['hist_gradient_boosting','Complaint boosting'],['count_90d','90-day count']];
+const models=[['graph_logistic','Combined'],['history_only','History only'],['logistic','Complaints + age'],['graph_boosting','Combined trees'],['hist_gradient_boosting','Counts + age trees'],['count_90d','90-day count']];
 const el=id=>document.getElementById(id);
 const number=n=>n.toLocaleString('en-US');
 const percent=n=>(100*n).toFixed(2)+'%';
@@ -40,7 +40,7 @@ async function init(){
  }
  el('period').addEventListener('change',renderPeriod);el('budget').addEventListener('change',renderBudget);renderPeriod();renderBudget();
  f.splits.forEach(s=>{const span=create('span');span.style.width=(100*s.n/obs)+'%';el('split-chart').append(span)});el('split-chart').setAttribute('aria-hidden','true');
- buildTable(el('split-table'),['Period','Observations','Positive','Positive rate'],f.splits.map((s,i)=>[['Training · 2010–2018','Validation · 2019–2020','Test · 2021–2025'][i],number(s.n),number(s.positive),percent(s.positive/s.n)]));
+ buildTable(el('split-table'),['Period','Observations','Positive','Positive rate'],f.splits.map((s,i)=>[['Training · Jan 2010–Jun 2018','Validation · Jan 2019–Jun 2020','Test · 2021–2025'][i],number(s.n),number(s.positive),percent(s.positive/s.n)]));
  el('archive-hash').textContent=data.archive_sha256;
  buildTable(el('sources'),['Archive','Rows','SHA-256'],Object.entries(data.raw_row_counts).map(([key,count])=>{const a=create('a',key.replace('.zip',''));a.href=data.manifest[key].url;const hash=create('code',data.manifest[key].sha256,'hash');return[a,number(count),hash]}));
 }
