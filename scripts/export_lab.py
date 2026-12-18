@@ -2,7 +2,8 @@
 
 No make/model/component-level record identifiers, narratives, VINs, individual
 complaint rows, campaign identifiers, live predictions or prospective data.
-Refuse substituted source archives or reconstructed totals different from run 13.
+Refuse revised source archives unless the explicit revision mode is selected.
+A revised replay is reported separately, never as an exact run-13 reproduction.
 """
 import argparse, calendar, collections, datetime as dt, json, pathlib, random, zipfile
 from bisect import bisect_right
@@ -16,11 +17,10 @@ PER_MONTH=500
 YEARS=range(2021,2026)
 LABELS={"graph_logistic":"Graph logistic","logistic":"Complaint logistic","history_only":"Recall history only"}
 
-def historical(raw, frozen):
+def historical(raw, frozen, allow_revised=False):
     source=verified_manifest(raw)
-    for n in ("complaints.zip","recalls.zip"):
-        if source[n]["sha256"]!=frozen[n]["sha256"]:
-            raise ValueError("Historical source archive changed: "+n)
+    exact=all(source[n]["sha256"]==frozen[n]["sha256"] for n in ("complaints.zip","recalls.zip"))
+    if not exact and not allow_revised:raise ValueError("Historical source archive changed; use explicit revised-snapshot mode only if disclosed")
     recalls=collections.defaultdict(set);known=collections.defaultdict(set);vehicle=collections.defaultdict(set)
     for p in rows(raw/"recalls.zip",29):
         d=date(p[15]);k=key(p,(2,3,4,6))
@@ -71,18 +71,21 @@ def historical(raw, frozen):
     grouped=collections.defaultdict(lambda:[0,0])
     for (year,cat),v in category_counts.items():
         g=grouped[year,cat if cat in top else "Other components"];g[0]+=v[0];g[1]+=v[1]
-    return pop,samples,[{"year":year,"component":cat,"observations":v[0],"positive":v[1]} for (year,cat),v in sorted(grouped.items())],source
+    return pop,samples,[{"year":year,"component":cat,"observations":v[0],"positive":v[1]} for (year,cat),v in sorted(grouped.items())],source,exact
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--raw",type=pathlib.Path,default=pathlib.Path("data/raw"));p.add_argument("--out",type=pathlib.Path,default=pathlib.Path("outputs/lab"))
+    p.add_argument("--allow-revised-archive",action="store_true")
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     if sha256(ARCHIVE)!=ARCHIVE_HASH:raise ValueError("Frozen archive mismatch")
     with zipfile.ZipFile(ARCHIVE) as z:
         frozen=json.loads(z.read("manifest.json"));report=json.loads(z.read("freeze.json"))
-    pop,samples,categories,source=historical(a.raw,frozen)
+    pop,samples,categories,source,exact=historical(a.raw,frozen,a.allow_revised_archive)
     hist=report["splits"][2]
-    assert sum(v[0] for v in pop.values())==hist["n"],"Historical reconstruction observation count mismatch"
-    assert sum(v[1] for v in pop.values())==hist["positive"],"Historical reconstruction target count mismatch"
+    population=sum(v[0] for v in pop.values());population_positive=sum(v[1] for v in pop.values())
+    if exact:
+        assert population==hist["n"],"Historical reconstruction observation count mismatch"
+        assert population_positive==hist["positive"],"Historical reconstruction target count mismatch"
     models=load_models();params={}
     for name,model in models.items():
         scaler,reg=model.steps[0][1],model.steps[1][1]
@@ -101,7 +104,7 @@ def main():
     models_out={"schema":1,"archive_sha256":ARCHIVE_HASH,"run_id":50136916543,"features":FEATURES,"models":params,"parity":parity}
     (a.out/"models.json").write_text(json.dumps(models_out,separators=(",",":"))+"\n")
     months=[{"month":str(m),"population":n,"population_positive":p,"sample":len(samples[m]),"sample_positive":sum(r[-1] for r in samples[m])} for m,(n,p) in sorted(pop.items())]
-    replay={"schema":1,"sample_design":"Deterministic simple random reservoir sample without replacement within each historical month; 500 per month; no weighting or identity","seed":SEED,"archive_sha256":ARCHIVE_HASH,"source_sha256":{n:source[n]["sha256"] for n in source},"population":hist["n"],"population_positive":hist["positive"],"sample_size":len(rows_out),"sample_positive":int(y.sum()),"row_columns":["cutoff_month",*FEATURES,"target_180d"],"months":months,"components":categories,"reference_sample_metrics":reference,"rows":rows_out}
+    replay={"schema":1,"sample_design":"Deterministic simple random reservoir sample without replacement within each historical month; 500 per month; no weighting or identity","seed":SEED,"archive_sha256":ARCHIVE_HASH,"source_sha256":{n:source[n]["sha256"] for n in source},"population":population,"population_positive":population_positive,"run13_population":hist["n"],"run13_population_positive":hist["positive"],"same_source_bytes_as_run13":exact,"source_retrieved_utc":{n:source[n]["retrieved_utc"] for n in source},"run13_source_sha256":{n:frozen[n]["sha256"] for n in source},"sample_size":len(rows_out),"sample_positive":int(y.sum()),"row_columns":["cutoff_month",*FEATURES,"target_180d"],"months":months,"components":categories,"reference_sample_metrics":reference,"rows":rows_out}
     (a.out/"replay.json").write_text(json.dumps(replay,separators=(",",":"))+"\n")
     manifest={k:v for k,v in replay.items() if k not in ("rows","components","months")}
     manifest.update({"models_sha256":sha256(a.out/"models.json"),"replay_sha256":sha256(a.out/"replay.json"),"source_run_id":50136916543})

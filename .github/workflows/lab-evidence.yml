@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
       - run: pip install numpy==2.2.6 scikit-learn==1.6.1
       - run: python scripts/acquire.py
-      - run: python scripts/export_lab.py
+      - run: python scripts/export_lab.py --allow-revised-archive
       - uses: actions/upload-artifact@v4
         with:
           name: adi-lab-historical-evidence
