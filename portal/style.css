@@ -178,3 +178,10 @@ footer { border-top: 1px solid var(--line); background: #0b111d; color: var(--mu
   .wrapper, .panel, .section-heading, .control {min-width:0;overflow-wrap:anywhere}
   .control select {max-width:100%}
 }
+.control { grid-template-columns: minmax(0,1fr); max-width: 100%; }
+.control select { width:100%; min-width:0; text-overflow:ellipsis; }
+@media(max-width:530px){
+ .control{width:100%}
+ .control select {font-size:.82rem;padding-inline:8px}
+ .lab-section-head>* {max-width:100%}
+}

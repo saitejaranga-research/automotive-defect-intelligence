@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
  try{
  const p=await browser.newPage({viewport:{width:1366,height:940}});p.setDefaultTimeout(8000);
- const root='http://127.0.0.1:8212/',errors=[];
+ const overflow=[];const root='http://127.0.0.1:8212/',errors=[];
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')console.error(m.text())});
  const read=id=>p.locator('#'+id).innerText(),sel=(id,v)=>p.selectOption('#'+id,v),click=id=>p.click('#'+id);
  const down=async(id)=>{const [f]=await Promise.all([p.waitForEvent('download'),click(id)]);return fs.readFileSync(await f.path(),'utf8')};
@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await p.setViewportSize({width:w,height:932});
    const width=await p.evaluate(()=>document.documentElement.scrollWidth);
    if(width>w)console.log('overflow',p.url(),w,width,await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(x=>x.getBoundingClientRect().right>innerWidth&&!x.closest('.table-wrap')).slice(0,7).map(x=>x.id||x.className)));
-   assert.ok(width<=w,'Page exceeds viewport at '+w+'px');
+   if(width>w)overflow.push([p.url(),w,width]);
  }};
  for(const [file,selector] of [['index.html','#budget-table tr'],['research.html','#runs tr'],['lab.html','.verified']]){
   await p.goto(root+file);await p.waitForSelector(selector);await fit();
@@ -44,6 +44,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.equal(await p.locator('#component-body tr').count(),1);assert.deepEqual(errors,[]);
  await p.route('**/replay.json.gz',route=>route.fulfill({body:require('node:zlib').gunzipSync(fs.readFileSync('portal/lab/replay.json.gz'))}));await p.reload();await p.waitForSelector('.verified');
  await p.route('**/models.json',route=>route.fulfill({body:'{}'}));await p.reload();await p.waitForSelector('#load-state.error');assert.ok(await p.isDisabled('#run-replay'));
- console.log('Browser tests complete');
+ assert.deepEqual(overflow,[]);console.log('Browser tests complete');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
