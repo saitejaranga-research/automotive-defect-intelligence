@@ -17,6 +17,7 @@ Historical runs 1–13 are recorded: initial acquisition failed, corrected run 2
 - [Structural linkage audit protocol](docs/linkage-audit.md)
 - [Prospective capture runbook](docs/prospective-runbook.md)
 - [Manuscript readiness](docs/manuscript-readiness.md)
+- [Retrospective methodology and verified claim register](docs/retrospective-method-review.md)
 - [Final research handoff and adjudication workflow](docs/research-handoff.md)
 - [Mac archive custodian setup](docs/custodian-mac-setup.md)
 - [Release checklist](docs/release-checklist.md)

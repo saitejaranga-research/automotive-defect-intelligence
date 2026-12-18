@@ -4,6 +4,7 @@ Sai will arrange two independent reviewers and an adjudicator, act as archive cu
 
 This is a retrospective exploratory study. Historical manuscript development can proceed using the existing retrospective results, subject to final methodological review, accurate author disclosure and claim verification. The independent structural audit, prospective archive custody and software DOI are follow-up workstreams rather than prerequisites to begin the historical manuscript. Future prospective outcomes must be excluded from the first paper's claims.
 
+- [x] AI-assisted technical methodology and numerical claim verification documented in [retrospective method review](retrospective-method-review.md); not independent reviewer or author sign-off.
 - [x] Historical model comparisons and negative results preserved; run #1 failed, runs #2–13 succeeded.
 - [x] Exact frozen model artifact and code provenance.
 - [x] Real historical structural audit packet generated and verified: 300 distinct pairs, 150 per stratum, 30 per year/stratum, same source archive bytes as run #13. [CI run 50157337658](https://github.com/saitejaranga-research/automotive-defect-intelligence/actions/runs/50157337658). [Aggregate sample manifest](../portal/research/audit_manifest.json).
