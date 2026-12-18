@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  try{
  const p=await browser.newPage({viewport:{width:1366,height:940}});p.setDefaultTimeout(8000);
  const overflow=[];const root='http://127.0.0.1:8212/',errors=[];
- p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')console.error(m.text())});
+ p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});p.on('console',m=>{if(m.type()==='error')console.error(m.text())});
  const read=id=>p.locator('#'+id).innerText(),sel=(id,v)=>p.selectOption('#'+id,v),click=id=>p.click('#'+id);
  const down=async(id)=>{const [f]=await Promise.all([p.waitForEvent('download'),click(id)]);return fs.readFileSync(await f.path(),'utf8')};
  const fit=async()=>{for(const w of [320,390,768,1366]){

@@ -101,7 +101,7 @@ function renderRank(){
  const ties=b.tied_months?' Equal scores crossed the limit in '+N(b.tied_months)+' month(s). File order breaks ties.'+(b.hit_range?' Possible matches across all selections: '+b.hit_range.join('–')+'.':''):'';
  $('rank-note').textContent='Showing the highest '+sorted.length+' of '+N(b.selected)+' selections at up to '+run.budget+' per month.'+ties;box.replaceChildren();
  for(const i of sorted){const r=run.rows[i],tr=el('tr');tr.append(el('td',r.id),el('td',r.month.slice(0,4)+'-'+r.month.slice(4)),el('td',N(b.ranks[i])),el('td',S(scores[i])),el('td',r.label===1?'Matched':r.label===0?'No match':'Unlabeled',r.label===1?'yes':'no'));
- const last=el('td'),b=el('button','Explain','row-explain');b.type='button';b.addEventListener('click',()=>{explain(i,name);$('explain-panel').scrollIntoView({block:'nearest'});});last.append(b);tr.append(last);box.append(tr);}
+ const last=el('td'),explainButton=el('button','Explain','row-explain');explainButton.type='button';explainButton.addEventListener('click',()=>{explain(i,name);$('explain-panel').scrollIntoView({block:'nearest'});});last.append(explainButton);tr.append(last);box.append(tr);}
  if(sorted.length)explain(sorted[0],name);
 }
 $('rank-model').addEventListener('change',renderRank);
