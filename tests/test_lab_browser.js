@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});p.on('console',m=>{if(m.type()==='error')console.error(m.text())});
  const read=id=>p.locator('#'+id).innerText(),sel=(id,v)=>p.selectOption('#'+id,v),click=id=>p.click('#'+id);
  const down=async(id)=>{const [f]=await Promise.all([p.waitForEvent('download'),click(id)]);return fs.readFileSync(await f.path(),'utf8')};
- const fit=async()=>{for(const w of [320,350,390,421,768,951,1040,1041,1366]){
+ const fit=async()=>{for(const w of [320,350,390,421,768,951,1040,1041,1181,1366]){
    await p.setViewportSize({width:w,height:932});
    assert.equal(await p.evaluate(()=>document.querySelector(".brand").getBoundingClientRect().bottom<=document.querySelector(".repo").getBoundingClientRect().top),false,"Header links must share a row at "+w);
    const header=await p.evaluate(()=>{
@@ -17,6 +17,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
      (window.innerWidth<=530 || document.querySelector('nav').getBoundingClientRect().height<32) &&
      name.offsetHeight<=2*parseFloat(getComputedStyle(name).lineHeight)+1;
    });
+   if(!header)console.log("Header widths",await p.evaluate(()=>[...document.querySelectorAll("header a,header span,header img,header nav")].map(x=>x.tagName+":"+[x.offsetLeft,x.offsetWidth,x.offsetHeight].join(",")).join(" ")));
    assert.ok(header,'ADI logo and two-line name must fit at '+w+' on '+p.url());
    const width=await p.evaluate(()=>document.documentElement.scrollWidth);
    if(width>w)console.log('overflow',p.url(),w,width,await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(x=>x.getBoundingClientRect().right>innerWidth&&!x.closest('.table-wrap')).slice(0,7).map(x=>x.id||x.className)));

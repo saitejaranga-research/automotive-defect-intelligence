@@ -178,6 +178,15 @@ footer { border-top: 1px solid var(--line); background: #0b111d; color: var(--mu
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 @media (max-width:530px){.nav nav{gap:8px;flex-wrap:wrap}.nav nav a{font-size:.75rem}}
+@media (min-width: 1041px) {
+  .nav nav, .nav .repo { flex: none; white-space: nowrap; }
+}
+@media (min-width: 1041px) and (max-width: 1180px) {
+  .nav { gap: 12px; }
+  .nav nav { gap: 15px; }
+  .nav nav a, .nav .repo { font-size: .82rem; }
+  .nav .repo { padding-inline: 10px; }
+}
 @media (max-width: 1040px) {
   .nav, .nav nav { flex-wrap: wrap; }
   .nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: 12px; gap: 12px; }
