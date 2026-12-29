@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+  <title>Automotive Defect Intelligence</title>
+  <rect width="72" height="72" rx="16" fill="#0d1422"/>
+  <g transform="translate(6 11)">
+  <path fill="#f5b96b" d="M20 31h20l3 7H17z"/>
+  <path fill="#edf2f8" d="M0 50 24.5 0h11L60 50H45L37 32 31 6h-2l-6 26-8 18z"/>
+  </g>
+</svg>

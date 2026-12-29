@@ -37,7 +37,14 @@ small, .subtle { color: var(--muted); font-size: .875rem; }
 header { position: sticky; top: 0; z-index: 10; background: #0d1422f5; border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 79px; }
 .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.25; }
-.mark { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #f5b96b70; color: var(--accent); background: #201f25; font-weight: 800; letter-spacing: -.055em; font-size: 1.25rem; padding: 9px 13px; border-radius: 9px; }
+.mark { display: block; width: 82px; height: auto; flex: none; }
+.brand > span { border-left: 1px solid var(--line); padding-left: 13px; }
+@media (max-width: 400px) {
+  .nav .brand { gap: 8px; font-size: .73rem; }
+  .brand > span { padding-left: 8px; }
+  .brand .mark { width: 63px; }
+  .nav .repo { padding-inline: 9px; }
+}
 nav { display: flex; gap: 29px; }
 nav a, .repo { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 650; }
 nav a:hover, .repo:hover { color: var(--accent); }
