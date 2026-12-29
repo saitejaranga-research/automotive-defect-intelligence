@@ -39,11 +39,12 @@ header { position: sticky; top: 0; z-index: 10; background: #0d1422f5; border-bo
 .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.25; }
 .mark { display: block; width: 82px; height: auto; flex: none; }
 .brand > span { border-left: 1px solid var(--line); padding-left: 13px; }
-@media (max-width: 400px) {
+@media (max-width: 420px) {
   .nav .brand { gap: 8px; font-size: .73rem; }
   .brand > span { padding-left: 8px; }
   .brand .mark { width: 63px; }
-  .nav .repo { padding-inline: 9px; }
+  .nav .repo { padding-inline: 8px; }
+  .nav.wrapper { column-gap: 6px; }
 }
 nav { display: flex; gap: 29px; }
 nav a, .repo { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 650; }
@@ -174,7 +175,10 @@ footer { border-top: 1px solid var(--line); background: #0b111d; color: var(--mu
 @media (max-width:530px){.nav nav{gap:8px;flex-wrap:wrap}.nav nav a{font-size:.75rem}}
 @media (max-width: 950px) {
   .nav, .nav nav { flex-wrap: wrap; }
-  .nav { padding-block: 12px; gap: 12px; }
+  .nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: 12px; gap: 12px; }
+  .nav .brand { justify-self: start; max-width: 100%; }
+  .nav .repo { white-space: nowrap; }
+  .nav nav { grid-column: 1 / -1; justify-content: space-between; }
   .nav nav { order: 3; width: 100%; gap: 8px 16px; }
   .nav nav a { font-size: .8rem; }
   .nav .brand { min-width: 0; }
