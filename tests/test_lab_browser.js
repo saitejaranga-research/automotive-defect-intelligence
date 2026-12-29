@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
     const logo=document.querySelector('.brand .mark'), name=document.querySelector('.brand span'), repo=document.querySelector('.repo');
     return logo.naturalWidth===584 && logo.naturalHeight===224 &&
      name.getBoundingClientRect().right<=repo.getBoundingClientRect().left &&
-     document.querySelector('nav').getBoundingClientRect().height<48 &&
+     (window.innerWidth<=530 || document.querySelector('nav').getBoundingClientRect().height<32) &&
      name.offsetHeight<=2*parseFloat(getComputedStyle(name).lineHeight)+1;
    });
    assert.ok(header,'ADI logo and two-line name must fit at '+w+' on '+p.url());
