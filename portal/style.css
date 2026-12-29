@@ -37,14 +37,19 @@ small, .subtle { color: var(--muted); font-size: .875rem; }
 header { position: sticky; top: 0; z-index: 10; background: #0d1422f5; border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 79px; }
 .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.25; }
-.mark { display: block; width: 82px; height: auto; flex: none; }
-.brand > span { border-left: 1px solid var(--line); padding-left: 13px; }
+.mark { display: block; width: 112px; height: auto; flex: none; }
+.brand > span { border-left: 1px solid #647d9e; padding-left: 13px; }
 @media (max-width: 420px) {
   .nav .brand { gap: 8px; font-size: .73rem; }
   .brand > span { padding-left: 8px; }
-  .brand .mark { width: 63px; }
+  .brand .mark { width: clamp(70px, calc(45vw - 74px), 104px); }
   .nav .repo { padding-inline: 8px; }
   .nav.wrapper { column-gap: 6px; }
+}
+@media (max-width: 349px) {
+  .nav .brand { font-size: .68rem; gap: 6px; }
+  .brand > span { padding-left: 6px; }
+  .nav .repo { font-size: .74rem; padding-inline: 6px; }
 }
 nav { display: flex; gap: 29px; }
 nav a, .repo { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 650; }
