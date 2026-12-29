@@ -36,7 +36,7 @@ small, .subtle { color: var(--muted); font-size: .875rem; }
 .skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--surface-raised); padding: 12px; }
 header { position: sticky; top: 0; z-index: 10; background: #0d1422f5; border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 79px; }
-.brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.25; }
+.brand { display: flex; flex: none; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.25; }
 .mark { display: block; width: 112px; height: auto; flex: none; }
 .brand > span { border-left: 1px solid #647d9e; padding-left: 13px; }
 @media (max-width: 420px) {
@@ -178,7 +178,7 @@ footer { border-top: 1px solid var(--line); background: #0b111d; color: var(--mu
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 @media (max-width:530px){.nav nav{gap:8px;flex-wrap:wrap}.nav nav a{font-size:.75rem}}
-@media (max-width: 950px) {
+@media (max-width: 1040px) {
   .nav, .nav nav { flex-wrap: wrap; }
   .nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: 12px; gap: 12px; }
   .nav .brand { justify-self: start; max-width: 100%; }
